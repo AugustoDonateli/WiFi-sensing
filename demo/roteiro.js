@@ -26,14 +26,14 @@
 (function (raiz) {
   'use strict';
 
-  // `cap` = o capítulo que aparece no canto da tela. 'CD' (Ciência Delas) é só a cena da Hedy Lamarr.
+  // `cap` = o capítulo que aparece no canto da tela. 'CD' (Na história) é só a cena da Hedy Lamarr.
   // Ordem (ensaio de 21/10): quem somos e o que é; como funciona; o experimento; ciência de agora e Hedy;
   // para que serve (usos, escombros, quem mora sozinho, privacidade); e o convite para as brincadeiras.
   const capitulos = {
     I: 'I · Como funciona',
     II: 'II · O experimento',
     III: 'III · Ciência de agora',
-    CD: 'Ciência Delas',
+    CD: 'Na história',
     IV: 'IV · Para que serve',
   };
 
@@ -224,7 +224,7 @@
         { p: 'Quanto ele acerta?', r: 'Ainda não calculamos uma porcentagem: para isso, a pesquisa precisa de muitas gravações, umas para ajustar e outras só para testar. É o nosso próximo passo. O que já medimos: 7 travessias, 7 detecções; com a sala vazia, 2 alarmes curtos em 30 segundos.' },
         { p: 'Como vocês testaram?', r: 'Duas montagens em casa: placas a 1,5 m, sem parede, e a 3,75 m, com uma parede no meio. Em cada uma, 30 s de sala vazia (para calibrar o limite) e 30 s com uma pessoa se mexendo. A mesma regra roda no Python e na tela da demonstração.' },
         { p: 'Por que separar as gravações para medir o acerto?', r: 'Se o limite é escolhido e conferido nas mesmas gravações, o resultado sai bom demais, como fazer a prova com as questões da lista de exercícios. Por isso a separação é por sessão.' },
-        { p: 'Que problemas vocês resolveram?', r: 'Três. O roteador ao lado da placa B fazia metade dos pacotes se perder: afastamos. O cabo USB só leva umas 72 linhas por segundo: baixamos a placa A de 100 para 50 pacotes por segundo. E o ganho automático da placa fazia a sala vazia "tremer": ajustamos o volume de cada pacote. Depois disso, chegaram de 76% a 92% dos pacotes e a sala vazia ficou estável.' },
+        { p: 'Que problemas vocês resolveram?', r: 'Em casa: o roteador ao lado da placa B fazia metade dos pacotes se perder (afastamos), e o ganho automático da placa fazia a sala vazia "tremer" (ajustamos o volume de cada pacote). Na primeira feira, com centenas de celulares, chegavam só 20% a 40% dos pacotes: aumentamos a janela do detector para 2 s e escrevemos um firmware que escuta só a placa A e repete pacotes perdidos.' },
         { p: 'De onde vem o "quase 6 vezes"?', r: 'Dos mesmos dados do gráfico: o maior tremor com a pessoa cruzando dividido pelo tremor típico (mediana) da sala vazia dá 5,9.' },
       ],
       estudo: {
@@ -292,7 +292,7 @@
           '2013: no MIT, nos EUA, o grupo da professora Dina Katabi, com Fadel Adib, apresentou o Wi-Vi, que percebia pessoas se mexendo atrás de uma parede, com equipamento de rádio especial.',
           '2025: o IEEE, a organização que escreve as regras do Wi-Fi, publicou o 802.11bf: a parte do padrão que diz como os aparelhos de Wi-Fi podem perceber presença e movimento.',
           'Hoje: nos EUA, a operadora Comcast já oferece detecção de movimento nos roteadores dos clientes (o WiFi Motion). É opcional, e o produto é fechado.',
-          'O nosso: duas placas ESP32, o programa aberto da fabricante (Espressif), a tela e a análise programadas pela gente em JavaScript e Python, e um notebook.',
+          'O nosso: duas placas ESP32, o programa aberto da fabricante (Espressif) como ponto de partida, a tela e a análise em JavaScript e Python feitas com apoio de IA, e um notebook.',
           'A nossa novidade não é a ideia: é ter feito do zero, como estudantes, com placas baratas e programas abertos, medindo, testando e explicando para o público. Dá para qualquer escola repetir.',
         ],
         explique: 'Pensa no Pix: pouco tempo atrás ninguém conhecia, hoje todo mundo usa. O Wi-Fi que percebe gente está no começo desse caminho.',
@@ -304,12 +304,12 @@
       titulo: 'A inventora *Hedy Lamarr*.',
       frase: 'Famosa como atriz de Hollywood, ela também inventava. Em 1942, patenteou com George Antheil o salto de frequência. O reconhecimento só veio em 1997.',
       seg: { completa: 35, curta: 22 },
-      fala: 'O tema desta JACITEC é Ciência Delas, e o Wi-Fi tem uma inventora na sua história: Hedy Lamarr, uma das atrizes mais famosas de Hollywood, que nas horas vagas inventava. Na Segunda Guerra, ela e o compositor George Antheil criaram o salto de frequência: o rádio pula de uma frequência para outra numa ordem secreta, guardada num rolo de pianola. Patentearam em 1942, mas a Marinha engavetou a ideia, e por décadas ela foi lembrada só pelos filmes. O reconhecimento como inventora veio em 1997, mais de 50 anos depois. Hoje, espalhar o sinal por várias frequências é base da comunicação sem fio, e o Bluetooth pula de frequência até hoje. E a história continua com mulheres: lembra da Dina Katabi, do MIT, na linha do tempo?',
-      falaCurta: 'Tema da JACITEC: Ciência Delas. Hedy Lamarr era uma atriz famosa de Hollywood, e também inventora. Em 1942, ela e George Antheil patentearam o salto de frequência: o rádio pula de frequência numa ordem secreta, guardada num rolo de pianola. A Marinha engavetou a ideia, e o reconhecimento só veio em 1997. Hoje, espalhar o sinal por várias frequências é base da comunicação sem fio.',
+      fala: 'O Wi-Fi tem uma inventora na sua história: Hedy Lamarr, uma das atrizes mais famosas de Hollywood, que nas horas vagas inventava. Na Segunda Guerra, ela e o compositor George Antheil criaram o salto de frequência: o rádio pula de uma frequência para outra numa ordem secreta, guardada num rolo de pianola. Patentearam em 1942, mas a Marinha engavetou a ideia, e por décadas ela foi lembrada só pelos filmes. O reconhecimento como inventora veio em 1997, mais de 50 anos depois. Hoje, espalhar o sinal por várias frequências é base da comunicação sem fio, e o Bluetooth pula de frequência até hoje. E a história continua com mulheres: lembra da Dina Katabi, do MIT, na linha do tempo?',
+      falaCurta: 'Hedy Lamarr era uma atriz famosa de Hollywood, e também inventora. Em 1942, ela e George Antheil patentearam o salto de frequência: o rádio pula de frequência numa ordem secreta, guardada num rolo de pianola. A Marinha engavetou a ideia, e o reconhecimento só veio em 1997. Hoje, espalhar o sinal por várias frequências é base da comunicação sem fio.',
       acao: [
         'APONTE: o rosto dela, feito com as mesmas linhas do sinal (de uma foto de 1940).',
         'APONTE: o rolo descendo; cada furo que passa pela barra de leitura acende uma frequência, uma de cada vez.',
-        'FALE: o tema da JACITEC, "Ciência Delas: Mulheres em Ciência, Tecnologia e Inovação".',
+        'FALE: que a história da comunicação sem fio também foi feita por mulheres.',
         'CUIDADO: ela não inventou o Wi-Fi. Ela inventou o salto de frequência, uma das ideias que abriram o caminho.',
       ],
       ponte: 'E para que serve tudo isso?',
@@ -328,7 +328,7 @@
           'Na Segunda Guerra, ela e o compositor George Antheil criaram o salto de frequência: o rádio pula de uma frequência para outra numa ordem secreta, guardada num rolo de pianola. Assim, o inimigo não consegue bloquear o sinal.',
           'Patentearam em 1942. A Marinha dos EUA engavetou a ideia, e por décadas ela foi lembrada só pelos filmes.',
           'O reconhecimento como inventora veio em 1997, com o prêmio Pioneer da EFF, e em 2014 ela entrou no Hall da Fama dos Inventores dos EUA.',
-          'Por que ela está aqui: o tema da JACITEC é Ciência Delas. E, hoje, uma das pesquisadoras mais conhecidas da nossa área é uma mulher: Dina Katabi, do MIT.',
+          'Por que ela está aqui: a ideia dela é uma das bases da comunicação sem fio. E, hoje, uma das pesquisadoras mais conhecidas da nossa área é uma mulher: Dina Katabi, do MIT.',
         ],
         explique: 'É como combinar com um amigo uma sequência de canais de rádio: vocês dois pulam juntos, e quem tenta atrapalhar nunca sabe em que canal vocês estão.',
         cuidado: 'Ela não inventou o Wi-Fi. Inventou o salto de frequência, uma das ideias que abriram o caminho. O Bluetooth usa salto de frequência até hoje.',
@@ -497,7 +497,7 @@
     { p: 'Funciona com o Wi-Fi da minha casa?', r: 'O roteador comum não mostra essa medida; a plaquinha ESP32 mostra, e custa pouco. O padrão novo do Wi-Fi, o 802.11bf, é o caminho para os roteadores fazerem isso sozinhos.' },
     { p: 'Dá para ver através da parede?', r: 'Ver uma imagem, não. Perceber que alguém se mexeu, sim: num teste nosso, a 3,75 m, percebemos uma pessoa andando do outro lado da parede.' },
     { p: 'E se eu ficar parado?', r: 'Você some para o detector, porque ele percebe movimento. Experimenta o Jogo da Estátua!' },
-    { p: 'Quem fez isso?', r: 'Nós dois, Augusto e Daniel, com orientação do professor Diego Barcelos Rodrigues. Os programas das placas são da fabricante e abertos; a tela, a análise e os testes são nossos.' },
+    { p: 'Quem fez isso?', r: 'Nós dois, Augusto e Daniel, com orientação do professor Diego Barcelos Rodrigues. A ideia, a montagem, os testes e as coletas são nossos. Usamos IA como ferramenta para escrever o código (declarado no banner), partindo dos exemplos abertos da fabricante.' },
   ];
 
   // Perguntas que podem vir de qualquer um, mais comuns de avaliador.
@@ -507,7 +507,7 @@
     { p: 'Ventilador ou cortina disparam?', r: 'Podem disparar, porque também mudam os caminhos do sinal. Por isso calibramos com a sala como ela fica normalmente.' },
     { p: 'Por que não usar inteligência artificial (aprendizado de máquina)?', r: 'Primeiro, uma regra simples que dá para explicar e conferir. Um classificador (Random Forest) entra depois, com mais gravações, sempre testado por sessão.' },
     { p: 'Usaram IA no projeto?', r: 'Sim, um assistente de IA como apoio para consultar documentação, escrever partes do código e revisar textos. Tudo foi revisado e testado pela equipe, e os dados são medidos por nós.' },
-    { p: 'Por que 50 pacotes por segundo, e não 100?', r: 'Cada medida vira uma linha de ~1.280 letras no cabo USB, e o cabo leva umas 72 por segundo. Com 100, sempre se perdiam pelo menos 20%. Com 50 sobra folga, e o detector precisa de só 10 por segundo.' },
+    { p: 'Por que 50 pacotes por segundo, e não 100?', r: 'Cada medida vira uma linha de ~1.280 letras no cabo USB, e o cabo leva umas 72 por segundo. Com 100, sempre se perdiam pelo menos 20%. Com 50 sobra folga, e o detector precisa de só 10 por segundo. (O firmware novo, em teste, manda linhas menores e aguenta mais.)' },
     { p: 'O que é desenho e o que é medido?', r: 'O que explica a física (ondas, soma, 64 barras) é desenho, com a etiqueta "Ilustração". Escombros e o aviso para a família são ideias de uso. As linhas ao vivo e os resultados dos testes são medidos.' },
   ];
 
