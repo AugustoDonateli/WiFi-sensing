@@ -139,7 +139,10 @@ def html():
     </div>
     <section>
       <h3><i>03</i>Metodologia</h3>
-      {montagem_svg()}
+      <figure class="fig-montagem">
+        {montagem_svg()}
+        <figcaption><b>Figura 1.</b> A montagem (desenho fora de escala). Fonte: desenvolvido pelo autor utilizando inteligência artificial generativa.</figcaption>
+      </figure>
       <ol class="passos">
         <li><b>Placa A</b> envia 50 pacotes Wi-Fi por segundo (ESP-NOW).</li>
         <li><b>Placa B</b> mede o CSI de cada pacote: 64 subportadoras.</li>
@@ -155,11 +158,11 @@ def html():
       <figure class="csi">
         <div><span class="rotulo">Sala vazia</span>{svg_inline(FIG / "csi-vazio.svg", "linhas")}</div>
         <div><span class="rotulo">Pessoa cruzando</span>{svg_inline(FIG / "csi-cruzando.svg", "linhas")}</div>
-        <figcaption><b>Figura 1.</b> O sinal medido (placas a 1,5 m), em linhas empilhadas como na tela do estande. Cada linha é um instante; a mais nova fica embaixo.</figcaption>
+        <figcaption><b>Figura 2.</b> O sinal medido (placas a 1,5 m), em linhas empilhadas como na tela do estande. Cada linha é um instante; a mais nova fica embaixo. Fonte: dados dos autores (15/10/2026); desenvolvido pelo autor utilizando inteligência artificial generativa.</figcaption>
       </figure>
       <figure class="graficos">
         {svg_inline(FIG / "oscilacao-perto.svg", "grafico")}
-        <figcaption><b>Figura 2.</b> Oscilação, em vezes a da sala vazia. Em laranja claro, onde o detector marcou movimento; os números são as travessias.</figcaption>
+        <figcaption><b>Figura 3.</b> Oscilação, em vezes a da sala vazia. Em laranja claro, onde o detector marcou movimento; os números são as travessias. Fonte: dados dos autores (15/10/2026); desenvolvido pelo autor utilizando inteligência artificial generativa.</figcaption>
       </figure>
     </div>
     <div class="texto-duas">

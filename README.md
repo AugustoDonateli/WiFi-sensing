@@ -2,6 +2,33 @@
 
 Protótipo experimental para investigar se alterações no CSI (*Channel State Information*) do Wi-Fi permitem detectar movimento humano sem câmeras. Não é um dispositivo médico.
 
+**Autores:** Augusto Donateli Simões e Daniel Elias Cardoso · **Orientação:** Diego Barcelos Rodrigues · Instituto Federal do Espírito Santo (Ifes) – Campus Cachoeiro de Itapemirim.
+
+## Quem fez o quê e uso de inteligência artificial
+
+**A equipe:**
+- escolheu o tema e os objetivos da pesquisa;
+- comprou as placas, gravou os programas e testou tudo nas placas ESP32;
+- fez todas as coletas de dados (sessão de 15/10/2026), que geram os números e os gráficos;
+- fez as escolhas do projeto (visual da tela, sons, jogos, estande, refletor de alumínio), registradas em [docs/decisoes.md](docs/decisoes.md);
+- revisou e testou o que a IA produziu e apresentou o projeto nas feiras.
+
+**Inteligência artificial generativa** (regulamento da Fecinc, itens 9, 10 e 11):
+
+| Onde | Como a IA foi usada |
+|---|---|
+| Programas das placas, da análise e da tela (`firmware/`, `ferramentas/`, `demo/`) | Escritos com apoio do assistente Claude (Anthropic), a partir dos exemplos oficiais da Espressif (ESP-CSI). |
+| Figuras do banner e dos documentos | Geradas por programas escritos com apoio do Claude, a partir dos dados coletados pela equipe. |
+| Ilustração do topo do banner | Silhueta gerada com Higgsfield (GPT Image 2.6); linhas desenhadas por programa. |
+| Imagens de ideia do estande (`docs/estande.md`) | Geradas com Higgsfield só para o grupo visualizar; não vão para o banner nem para a tela. |
+| Textos e documentos | Redação e revisão com apoio do Claude. |
+
+Fonte de cada elemento da tabela: desenvolvido pelo autor utilizando inteligência artificial generativa.
+
+**Os dados são reais e foram medidos pela equipe** (`dados/brutos/`). Nenhum número ou gráfico foi inventado ou simulado; o que é simulação aparece marcado como simulação.
+
+Os commits deste repositório aparecem com o autor "Claude" porque foram feitos nas sessões de trabalho com o assistente. Os testes nas placas, as coletas e as decisões ficam registrados em [docs/decisoes.md](docs/decisoes.md) e no diário de bordo da equipe.
+
 ## Status
 
 - [ ] Inscrição na JACITEC enviada

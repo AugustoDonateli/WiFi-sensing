@@ -2,6 +2,8 @@
 
 **Para imprimir: [`banner-fecinc.pdf`](banner-fecinc.pdf).** Prévia: [`previa.png`](previa.png).
 
+**Declaração de uso de IA para a mesa do estande (A4): [`declaracao-ia.pdf`](declaracao-ia.pdf).** Serve também se o banner já foi impresso sem a frase "Fonte" nas figuras.
+
 ![Prévia do banner](previa.png)
 
 ## Na gráfica
@@ -23,8 +25,8 @@
 | Parte | Origem |
 |---|---|
 | Silhueta da pessoa (topo) | IA generativa: Higgsfield, modelo GPT Image 2.6 (`img/silhueta-ia.png`). Legenda no banner: "Fonte: desenvolvido pelo autor utilizando inteligência artificial generativa", como pede o item 11 do regulamento. |
-| Linhas do topo, placas A e B, desenho da montagem | Desenhados em código (`heroi.py`, `montar.py`). |
-| Figura 1 (linhas do sinal) e Figura 2 (oscilação) | **Dados reais**: coletas da sessão S0, 15/10/2026, em casa (`figuras.py`). |
+| Linhas do topo, placas A e B, desenho da montagem | Desenhados por programas escritos com apoio do Claude (`heroi.py`, `montar.py`). |
+| Figura 1 (montagem), Figura 2 (linhas do sinal) e Figura 3 (oscilação) | Figuras 2 e 3: **dados reais**, coletas da sessão S0, 15/10/2026, em casa (`figuras.py`). As três levam na legenda a frase do item 11 do regulamento. |
 | Números do texto (7 de 7, 0 alarmes, 4,7×, 99%) | Calculados pelo `figuras.py` e salvos em `fig/numeros.json`; o `montar.py` lê de lá e confere antes de montar. |
 
 ### Por que os números mudaram desde a JACITEC

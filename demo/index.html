@@ -71,6 +71,8 @@ button, input { font: inherit; color: inherit; }
 
 .rodape { grid-column: 2; grid-row: 3; display: flex; justify-content: space-between; gap: 10px 24px; flex-wrap: wrap; color: var(--apagado); padding-top: 34px; }
 .topo-dir { display: inline-flex; gap: 28px; align-items: center; flex-wrap: wrap; }
+/* Crédito de IA (regulamento da Fecinc, item 11): discreto, no mesmo estilo do topo. */
+.credito-ia { color: var(--apagado); text-align: center; flex: 1 1 auto; }
 .rodape span { white-space: nowrap; }
 .botao-texto { background: none; border: 0; padding: 0; cursor: pointer; color: var(--tinta); text-decoration: underline; text-underline-offset: 4px; }
 :is(button, input):focus-visible { outline: 2px solid var(--tinta); outline-offset: 3px; }
@@ -205,6 +207,7 @@ body.com-operador #passagem { width: calc(100% - min(380px, 100vw)); }
 <div class="tela">
   <header class="topo mono">
     <span>Wave Sense · JACITEC 2026</span>
+    <span class="credito-ia" title="Regulamento da Fecinc, item 11">Fonte: desenvolvido pelo autor utilizando inteligência artificial generativa</span>
     <span class="topo-dir"><button class="botao-texto mono" id="abrir-operador">Operador</button></span>
   </header>
 

@@ -160,6 +160,15 @@ Registro do que o grupo já decidiu, com a data. Quando uma decisão mudar, a an
 - **Correção:** a primeira versão do documento dizia "6 cm" sem separar os casos. Para alumínio **plano**, 6 cm (½ onda) cancela; os 6 cm valem só para o V de 90°. Corrigido, com a tabela de distâncias.
 - **Compras:** só se o firmware e o refletor não bastarem. Primeira opção: placas com módulo ESP32-WROOM-32U e antena externa (mesmo firmware). Segunda: ESP32-C5 (5 GHz), que precisa de adaptação no firmware e de importação.
 
+## 03/12/2026
+
+### Créditos de IA (regulamento da Fecinc, itens 9 a 11)
+- **Banner:** as três figuras (montagem, sinal medido, oscilação) ganharam na legenda "Fonte: desenvolvido pelo autor utilizando inteligência artificial generativa", como já tinha a ilustração do topo. A montagem virou Figura 1.
+- **Folha A4 para a mesa** (`docs/banner-fecinc/declaracao-ia.pdf`): onde a IA foi usada, o que a equipe fez e a frase do item 11. Serve se o banner já foi impresso sem as legendas novas.
+- **Tela:** linha discreta no topo com a mesma frase.
+- **README:** seção "Quem fez o quê e uso de inteligência artificial", porque o QR code do banner leva ao repositório e os commits aparecem com o autor "Claude".
+- **Falta (com o grupo):** conferir se o resumo e o relatório do Projetin declaram o uso de IA (o edital, item 5.3.1, trata o uso não informado como fraude) e decidir o texto do banner (reescrever com as palavras de vocês ou ajustar a declaração do rodapé, que hoje diz "revisão de textos").
+
 ## 25/11/2026
 
 ### Banner da Fecinc 2026 (2 a 4/12, Ifes Campus Vila Velha)
