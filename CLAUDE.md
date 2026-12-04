@@ -16,8 +16,8 @@ Projeto de iniciação científica de **Augusto Donateli Simões e Daniel Elias 
 
 ## Branches e site
 
-- A branch principal do GitHub (`claude/wave-sense-jacitec-implementation-aa5on0`) é a que o **Vercel publica**.
-- A branch `codex/csi-pose-experimental` tem o laboratório de **pose 2D dos braços** (CSI + vídeo como gabarito), de outubro. Os vídeos e gabaritos ficam no computador do Augusto, fora do Git. Veja `docs/proximos-passos.md`, item 3a. O trabalho desde 24/11 está em `claude/firmware-v2-feira-vitoria`. Levar uma para a outra mexe no site publicado: peça autorização antes.
+- A branch principal do GitHub (`claude/wave-sense-jacitec-implementation-aa5on0`) é a que o **Vercel publica**. O trabalho desde 24/11 está em `claude/firmware-v2-feira-vitoria`. Levar uma para a outra mexe no site publicado: peça autorização antes.
+- A branch `codex/csi-pose-experimental` tem o laboratório de **pose 2D dos braços** (CSI + vídeo como gabarito), de outubro. Os vídeos e gabaritos ficam no computador do Augusto, fora do Git. Veja `docs/proximos-passos.md`, item 3a.
 
 ## Regras que não mudam
 
