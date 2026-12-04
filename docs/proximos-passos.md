@@ -17,9 +17,21 @@ Escrito em 04/12/2026, no fim da Fecinc. O projeto foi muito bem recebido (as di
 
 ## 3. Através da parede, em 2D
 
+São duas ideias diferentes de "2D". Vale escolher com o orientador por qual começar.
+
+### 3a. A posição dos braços (já começado, em outubro)
+
+- **Onde está:** branch `codex/csi-pose-experimental` (15 e 16/10/2026, feita em outra ferramenta). Tem um laboratório completo em `ferramentas/pose/`: prepara o CSI, importa o esqueleto do vídeo (OpenPose), sincroniza rádio e vídeo, treina uma rede pequena e avalia em outra sessão. Também tem um firmware de teste que marca no CSI os apertos do botão BOOT, para sincronizar com a filmagem (`firmware/PILOTO-BOOT.md`).
+- **A ideia:** gravar o CSI e um vídeo ao mesmo tempo; o vídeo vira o gabarito (onde estão ombros, cotovelos e punhos); a rede aprende a prever essas posições só com o CSI.
+- **Estado em 16/10:** o código estava pronto e testado com dados inventados, mas **não havia modelo treinado com dados reais**, porque ainda faltava a gravação sincronizada com gabarito. Augusto gravou depois um vídeo mexendo o braço, com o braço rastreado. **Esse vídeo e os gabaritos não estão no repositório** (as pastas `dados/pose/`, `modelos/pose/` e `resultados/pose/` ficam só no computador). Trazer para continuar.
+- **Atenção, firmware:** o laboratório de pose só aceita o formato do firmware oficial (HT40, 384 números por pacote). O firmware v2 manda outro formato (HT20, 128 números). Para gravar sessões de pose, usar o firmware oficial ou adaptar `ferramentas/pose/data.py`. O v2 pode ajudar a pose (mais pacotes por segundo), mas precisa dessa adaptação.
+- **Realista:** com uma placa que fala e uma que escuta, cada uma com uma antena, a pesquisa publicada usa mais antenas ou mais caminhos (o csi-pose usa 9 caminhos com 6 placas). Uma escada possível: primeiro **classificar** poucos gestos (braço em cima, embaixo, de lado) em sessões separadas; depois tentar as coordenadas; depois a parede; e testar a 5 GHz.
+
+### 3b. Onde a pessoa está na sala (planta vista de cima)
+
 - **O limite de hoje:** com uma placa que fala e uma que escuta há um caminho só. Dá para saber *se* alguém cruzou a linha, não *onde* a pessoa está na sala.
-- **O caminho para 2D:** várias placas em volta da sala, formando muitos caminhos cruzados. Cada caminho diz se foi atravessado; juntando todos, dá para montar uma imagem de onde está a pessoa. A técnica se chama **imagem por tomografia de rádio** (WILSON; PATWARI, 2010), e com CSI fica melhor que só com a força do sinal.
-- **Custo:** de 4 a 8 placas ESP32 comuns (as baratas servem para começar). Primeiro em 2D numa sala, sem parede; depois com a parede.
+- **O caminho:** várias placas em volta da sala, formando muitos caminhos cruzados. Cada caminho diz se foi atravessado; juntando todos, dá para montar uma imagem de onde está a pessoa. A técnica se chama **imagem por tomografia de rádio** (WILSON; PATWARI, 2010), e com CSI fica melhor que só com a força do sinal.
+- **Custo:** de 4 a 8 placas ESP32 comuns. Primeiro numa sala, sem parede; depois com a parede.
 - **Na tela:** uma planta da sala vista de cima, com a pessoa aparecendo como uma mancha que se move. A cena "Caminhos" da animação do tablet (`docs/tablet/`) já tem esse visual.
 
 ## 4. Rigor (para a extensão e para o artigo)
