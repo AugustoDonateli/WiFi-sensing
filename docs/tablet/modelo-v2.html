@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F0F0E">
+<title>Wave Sense · Fecinc 2026</title>
+<style>
+/*FONTES*/
+:root { --bg: #0F0F0E; --ink: #EDEDE8; --dim: #8A8A84; --laranja: #FF5A1F; --u: min(1vw, 1.6vh); }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--ink); cursor: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+body { font-family: 'Geist', system-ui, sans-serif; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+.camada { position: fixed; inset: 0; pointer-events: none; padding: calc(3.4 * var(--u)) calc(4.4 * var(--u)) calc(3 * var(--u)); }
+.mono { font-family: 'Geist Mono', monospace; font-size: max(10px, calc(1.18 * var(--u))); letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); }
+.topo { display: flex; justify-content: space-between; gap: 2em; }
+.topo b { font-weight: 400; color: var(--ink); }
+#rotulo { margin-top: calc(1 * var(--u)); min-height: 1.4em; transition: opacity .5s; }
+
+/* textos que entram e saem conforme o tempo (data-a / data-b, em segundos do ciclo) */
+.q { opacity: 0; transform: translateY(0.35em); transition: opacity 1s cubic-bezier(.2,.7,.2,1), transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.q.on { opacity: 1; transform: none; }
+.serif { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; letter-spacing: -0.012em; }
+.serif em { font-style: italic; }
+
+.legendas { position: absolute; left: calc(4.4 * var(--u)); bottom: calc(8.6 * var(--u)); width: min(56%, calc(72 * var(--u))); height: calc(15 * var(--u)); }
+.legendas > p { position: absolute; left: 0; bottom: 0; margin: 0; font-size: calc(4 * var(--u)); line-height: 1.04; }
+.legendas > p small { display: block; margin-top: .45em; font-family: 'Geist', sans-serif; font-size: .36em; line-height: 1.45; letter-spacing: 0; color: var(--dim); max-width: 34em; }
+
+.palavra { position: absolute; left: calc(4.2 * var(--u)); bottom: calc(9 * var(--u)); margin: 0; font-size: calc(9.6 * var(--u)); line-height: .9; }
+.palavra-sub { position: absolute; left: calc(4.4 * var(--u)); bottom: calc(7 * var(--u)); }
+
+.numeros { position: absolute; left: calc(4.4 * var(--u)); right: calc(4.4 * var(--u)); top: 50%; transform: translateY(-50%); display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(3 * var(--u)); }
+.numeros > div { border-top: 1px solid var(--dim); padding-top: calc(1.6 * var(--u)); }
+.numeros b { display: block; font-size: calc(10.5 * var(--u)); line-height: .92; }
+.numeros span { display: block; margin-top: calc(1.2 * var(--u)); font-size: max(14px, calc(1.9 * var(--u))); line-height: 1.38; color: var(--dim); max-width: 22em; }
+.numeros-nota { position: absolute; left: calc(4.4 * var(--u)); bottom: calc(7 * var(--u)); }
+
+.fim-titulo { position: absolute; left: calc(4.2 * var(--u)); top: calc(10 * var(--u)); margin: 0; font-size: calc(9.4 * var(--u)); line-height: .9; }
+.fim-nomes { position: absolute; left: calc(4.4 * var(--u)); bottom: calc(7.4 * var(--u)); font-size: max(14px, calc(1.95 * var(--u))); line-height: 1.4; color: var(--dim); }
+.fim-nomes b { display: block; font-weight: 500; color: var(--ink); font-size: 1.15em; }
+.fim-convite { position: absolute; right: calc(4.4 * var(--u)); bottom: calc(7.4 * var(--u)); margin: 0; text-align: right; font-size: calc(3.6 * var(--u)); line-height: 1.05; }
+.fim-convite i { font-style: normal; color: var(--laranja); }
+
+.capitulos { position: absolute; left: calc(4.4 * var(--u)); right: calc(4.4 * var(--u)); bottom: calc(2.6 * var(--u)); display: grid; grid-template-columns: repeat(6, 1fr); gap: calc(1.4 * var(--u)); }
+.capitulos div { position: relative; padding-top: calc(0.9 * var(--u)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color .6s; }
+.capitulos div::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--dim); opacity: .35; }
+.capitulos div i { position: absolute; left: 0; top: 0; height: 1px; width: 0; background: var(--ink); }
+.capitulos div.agora { color: var(--ink); }
+.capitulos span { font-style: normal; color: var(--laranja); margin-right: .6em; }
+
+@media (max-aspect-ratio: 11/10) {
+  :root { --u: min(1.25vw, 1.2vh); }
+  .legendas { width: auto; right: calc(4.4 * var(--u)); bottom: calc(13 * var(--u)); height: calc(20 * var(--u)); }
+  .palavra { bottom: calc(15 * var(--u)); }
+  .palavra-sub, .numeros-nota { bottom: calc(12 * var(--u)); }
+  .legendas > p { font-size: calc(5.6 * var(--u)); }
+  .palavra { font-size: calc(14 * var(--u)); }
+  .numeros { grid-template-columns: 1fr; top: 46%; gap: calc(2.4 * var(--u)); }
+  .numeros b { font-size: calc(12 * var(--u)); }
+  .fim-titulo { font-size: calc(11 * var(--u)); }
+  .fim-nomes { bottom: calc(22 * var(--u)); }
+  .fim-convite { left: calc(4.4 * var(--u)); right: auto; text-align: left; bottom: calc(12.5 * var(--u)); font-size: calc(4.4 * var(--u)); }
+  .capitulos { grid-template-columns: repeat(3, 1fr); row-gap: calc(1.2 * var(--u)); }
+}
+</style></head>
+<body>
+<canvas id="tela" aria-hidden="true"></canvas>
+
+<div class="camada">
+  <div class="topo mono"><span><b>Wave Sense</b> · Fecinc 2026</span><span>Ifes · Campus Cachoeiro de Itapemirim</span></div>
+  <div id="rotulo" class="mono"></div>
+
+  <div class="legendas serif">
+    <p class="q" data-a="0.8" data-b="7.4">O Wi-Fi é uma <em>onda</em>.<small>Invisível, mas de tamanho bem conhecido: cada onda do Wi-Fi tem uns 12 centímetros.</small></p>
+    <p class="q" data-a="9.2" data-b="15.6">Ela sai da placa A e chega à placa B por <em>vários caminhos</em>.<small>Direto, ou rebatendo nas paredes e nos móveis.</small></p>
+    <p class="q" data-a="16.2" data-b="21.6">Na antena, os caminhos <em>se somam</em>.<small>Em cada uma das 64 frequências do Wi-Fi, a soma dá um valor diferente. É isso que a placa B mede.</small></p>
+    <p class="q" data-a="23" data-b="28.4">Quando alguém se mexe, os caminhos <em>mudam</em>.</p>
+    <p class="q" data-a="28.8" data-b="33.6">E a soma muda junto.<small>A linha tracejada é a sala vazia; as barras, o que a placa B mede agora.</small></p>
+    <p class="q" data-a="34.8" data-b="39">Este é o sinal <em>de verdade</em>.<small>Cada linha é uma medida da placa B, de 0,1 s. A mais nova entra embaixo.</small></p>
+  </div>
+
+  <p class="palavra serif q" id="palavra" data-a="39.2" data-b="49.4">Parado<em>.</em></p>
+  <div class="palavra-sub mono q" data-a="39.6" data-b="49.4">Detector: a mesma regra da tela do estande</div>
+
+  <div class="numeros">
+    <div class="q" data-a="50.6" data-b="61.6"><b class="serif">7 de 7</b><span>travessias percebidas, com as placas a 1,5 m uma da outra.</span></div>
+    <div class="q" data-a="53.8" data-b="61.6"><b class="serif">0</b><span>alarmes falsos nos 30 s de sala vazia.</span></div>
+    <div class="q" data-a="57" data-b="61.6"><b class="serif">3,75 m</b><span>e uma parede no meio: a pessoa andando foi percebida em 99% do tempo.</span></div>
+  </div>
+  <div class="numeros-nota mono q" data-a="51" data-b="61.6">Testes em casa, 15/10/2026 · uma gravação de 30 s por situação</div>
+
+  <h1 class="fim-titulo serif q" data-a="62.8" data-b="77">O Wi-Fi percebe<br>quando <em>você</em> passa.</h1>
+  <div class="fim-nomes q" data-a="64" data-b="77"><b>Wave Sense</b>Augusto Donateli Simões e Daniel Elias Cardoso<br>Orientação: Diego Barcelos Rodrigues</div>
+  <p class="fim-convite serif q" data-a="65.4" data-b="77">Passe entre as placas.<br><i>A gente mostra ao vivo.</i></p>
+
+  <div class="capitulos mono" id="capitulos"></div>
+</div>
+
+<script>
+const DADOS = /*DADOS*/;
+const CONTORNO = /*CONTORNO*/;
+const MASCARA = /*MASCARA*/;
+(function () {
+  'use strict';
+  /* ---------------- tempo e cenas ---------------- */
+  const CENAS = [
+    { id: 'onda',       a: 0,  b: 8,  nome: 'A onda',     rotulo: 'Ilustração' },
+    { id: 'caminhos',   a: 8,  b: 22, nome: 'Caminhos',   rotulo: 'Ilustração · a sala vista de cima' },
+    { id: 'movimento',  a: 22, b: 34, nome: 'Movimento',  rotulo: 'Ilustração · a sala vista de cima' },
+    { id: 'real',       a: 34, b: 50, nome: 'Sinal real', rotulo: 'Sinal real gravado · pessoa cruzando entre as placas a 1,5 m · 15/10/2026' },
+    { id: 'resultados', a: 50, b: 62, nome: 'Resultados', rotulo: 'Resultados medidos' },
+    { id: 'fim',        a: 62, b: 78, nome: 'Wave Sense', rotulo: '' },
+  ];
+  const CICLO = 78;
+  const params = new URLSearchParams(location.search);
+  const T_FIXO = params.has('t') ? parseFloat(params.get('t')) : null;   // só para conferir quadros
+
+  /* ---------------- cores (com inversão, como a tela do estande no "Movimento") ---------------- */
+  const NOITE = [15, 15, 14], LUZ = [237, 237, 232], APAGADO = [138, 138, 132], APAGADO_CLARO = [104, 104, 98], LARANJA = [255, 90, 31];
+  const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+  const cor = (c, a = 1) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+  let inv = 0, invAlvo = 0, BG = NOITE, INK = LUZ, DIM = APAGADO;
+  const raiz = document.documentElement.style;
+
+  /* ---------------- tela ---------------- */
+  const cv = document.getElementById('tela'), c = cv.getContext('2d');
+  if (!c.roundRect) c.roundRect = function (x, y, w, h) { this.rect(x, y, w, h); };   // navegador antigo
+  let W = 1, H = 1, U = 10, dpr = 1, retrato = false;
+  function medir() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight; retrato = W / H < 1.1;
+    U = retrato ? Math.min(W * 1.25, H * 1.2) / 100 : Math.min(W, H * 1.6) / 100;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  addEventListener('resize', medir);
+
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const suave = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+  const sai = (x) => 1 - Math.pow(1 - clamp(x), 3);
+
+  /* ---------------- dados reais: leituras de 0,1 s, a forma lenta e o tremor (igual à tela) ---------------- */
+  const bruto = atob(DADOS.b64), N = DADOS.n, K = DADOS.k;
+  const LEIT = [];
+  {
+    let lenta = null;
+    for (let i = 0; i < N; i++) {
+      const a = new Float32Array(K);
+      for (let k = 0; k < K; k++) a[k] = bruto.charCodeAt(i * K + k) / DADOS.escala;
+      if (!lenta) lenta = Float32Array.from(a);
+      const d = new Float32Array(K);
+      for (let k = 0; k < K; k++) { d[k] = a[k] - lenta[k]; lenta[k] += 0.05 * (a[k] - lenta[k]); }
+      LEIT.push({ a, d, mov: DADOS.mov[i] === '1' });
+    }
+  }
+  const mascara = (() => { const b = atob(MASCARA.b64), m = new Float32Array(MASCARA.w * MASCARA.h); for (let i = 0; i < m.length; i++) m[i] = b.charCodeAt(i) / 255; return m; })();
+  function amostra(u, v) {
+    if (u < 0 || v < 0 || u > 1 || v > 1) return 0;
+    const MW = MASCARA.w, MH = MASCARA.h, x = u * (MW - 1), y = v * (MH - 1), x0 = x | 0, y0 = y | 0;
+    const x1 = Math.min(x0 + 1, MW - 1), y1 = Math.min(y0 + 1, MH - 1), fx = x - x0, fy = y - y0;
+    return (mascara[y0 * MW + x0] * (1 - fx) + mascara[y0 * MW + x1] * fx) * (1 - fy) + (mascara[y1 * MW + x0] * (1 - fx) + mascara[y1 * MW + x1] * fx) * fy;
+  }
+
+  /* ---------------- desenhos comuns ---------------- */
+  function placa(x, y, s, letra, alfa) {
+    const w = 2.2 * s, h = 3.3 * s;
+    c.save(); c.globalAlpha *= alfa;
+    c.fillStyle = cor(BG); c.strokeStyle = cor(INK); c.lineWidth = Math.max(1.2, s * 0.12);
+    c.beginPath(); c.roundRect(x - w / 2, y - h / 2, w, h, s * 0.22); c.fill(); c.stroke();
+    c.lineWidth = Math.max(1, s * 0.09);
+    c.strokeRect(x - w * 0.27, y - h * 0.32, w * 0.54, h * 0.4);
+    c.fillStyle = cor(INK);
+    for (let i = 0; i < 6; i++) { c.fillRect(x - w / 2 + s * 0.16, y - h * 0.3 + i * h * 0.12, s * 0.14, s * 0.14); c.fillRect(x + w / 2 - s * 0.3, y - h * 0.3 + i * h * 0.12, s * 0.14, s * 0.14); }
+    c.font = `italic ${2.1 * s}px 'Instrument Serif', Georgia, serif`; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+    c.fillText(letra, x, y - h / 2 - s * 0.55);
+    c.restore();
+  }
+  function rotuloCanvas(txt, x, y, alinhar = 'left', alfa = 1, cr = DIM) {
+    c.save(); c.globalAlpha *= alfa; c.fillStyle = cor(cr);
+    c.font = `${Math.max(9, 1.05 * U)}px 'Geist Mono', monospace`; c.textAlign = alinhar; c.textBaseline = 'middle';
+    c.letterSpacing = '0.14em'; c.fillText(txt.toUpperCase(), x, y); c.restore();
+  }
+
+  /* =============== Cena 1: a onda =============== */
+  function cenaOnda(tl, env) {
+    const cy = retrato ? H * 0.42 : H * 0.46, lam = 13 * U, vel = lam * 0.45;
+    const desenhado = sai(tl / 2.4), A = 2.6 * U * suave(1.0, 3.2, tl);
+    const x0 = -lam, x1 = W * desenhado;
+    const y = (x) => cy - A * Math.sin(2 * Math.PI * (x - vel * tl) / lam) * suave(0, 3 * lam, x - x0);
+    c.save(); c.globalAlpha = env;
+    c.strokeStyle = cor(INK); c.lineWidth = Math.max(1.6, U * 0.24); c.lineJoin = 'round'; c.lineCap = 'round';
+    c.beginPath();
+    for (let x = 0; x <= x1; x += 2) x ? c.lineTo(x, y(x)) : c.moveTo(x, y(x));
+    c.stroke();
+    if (desenhado < 0.999) { c.fillStyle = cor(INK); c.beginPath(); c.arc(x1, y(x1), U * 0.45, 0, 7); c.fill(); }
+    // régua: um comprimento de onda, de crista a crista, que anda junto com a onda
+    const ar = suave(3.4, 4.4, tl) * (1 - suave(6.6, 7.4, tl));
+    if (ar > 0) {
+      const fase = vel * tl, xc0 = W * 0.52;
+      let xa = lam * (Math.ceil((xc0 - fase - lam / 4) / lam)) + fase + lam / 4;   // uma crista perto do meio
+      const xb = xa + lam, yt = cy - A - 2.6 * U;
+      c.globalAlpha = env * ar; c.strokeStyle = cor(DIM); c.lineWidth = 1;
+      c.setLineDash([3, 4]);
+      c.beginPath(); c.moveTo(xa, y(xa) - U * 0.6); c.lineTo(xa, yt - U * 0.8); c.moveTo(xb, y(xb) - U * 0.6); c.lineTo(xb, yt - U * 0.8); c.stroke();
+      c.setLineDash([]); c.strokeStyle = cor(INK);
+      c.beginPath(); c.moveTo(xa, yt); c.lineTo(xb, yt); c.moveTo(xa, yt - U * 0.5); c.lineTo(xa, yt + U * 0.5); c.moveTo(xb, yt - U * 0.5); c.lineTo(xb, yt + U * 0.5); c.stroke();
+      c.fillStyle = cor(BG); const tx = (xa + xb) / 2; c.fillRect(tx - 3.6 * U, yt - 1.1 * U, 7.2 * U, 2.2 * U);
+      rotuloCanvas('≈ 12 cm', tx, yt, 'center', 1, INK);
+    }
+    c.restore();
+  }
+
+  /* =============== Cenas 2 e 3: a sala vista de cima =============== */
+  function geo() {
+    let sala, esp;
+    if (retrato) {
+      const x0 = 4.4 * U, x1 = W - 4.4 * U, y0 = 15 * U, h = (x1 - x0) * 0.6;
+      sala = { x0, x1, y0, y1: y0 + h };
+      esp = { x0, x1, y0: sala.y1 + 7 * U, y1: Math.min(H - 34 * U, sala.y1 + 7 * U + (x1 - x0) * 0.34) };
+    } else {
+      const y0 = 12.5 * U, y1 = H - 27.5 * U;
+      sala = { x0: 4.4 * U, x1: W * 0.64, y0, y1 };
+      esp = { x0: W * 0.69, x1: W - 4.4 * U, y0: y0 + (y1 - y0) * 0.12, y1: y1 };
+    }
+    const ay = sala.y0 + (sala.y1 - sala.y0) * 0.6;
+    const A = { x: sala.x0 + 5 * U, y: ay }, B = { x: sala.x1 - 5 * U, y: ay };
+    const mpp = 2.4 / (sala.y1 - sala.y0);          // metros por pixel: 2,4 m entre as paredes
+    return { sala, esp, A, B, mpp, s: U * 1.05 };
+  }
+  // Fontes-imagem: o reflexo numa parede é igual a uma onda vinda do "espelho" da placa A.
+  function fontes(g) { return [{ x: g.A.x, y: g.A.y, a: 0.5 }, { x: g.A.x, y: 2 * g.sala.y0 - g.A.y, a: 0.24 }, { x: g.A.x, y: 2 * g.sala.y1 - g.A.y, a: 0.24 }]; }
+  function pontoReflexo(img, B, yParede) { const s = (yParede - img.y) / (B.y - img.y); return { x: img.x + s * (B.x - img.x), y: yParede }; }
+
+  // O que a placa B mede: a soma das ondas em cada uma das 64 frequências (ilustração; a faixa foi esticada 6x para aparecer).
+  const FC = 2.437e9, DF = 312.5e3, C0 = 3e8, ESTICA = 15;
+  const UTEIS = []; for (let k = 6; k <= 58; k++) if (k !== 32) UTEIS.push(k);
+  function espectro(caminhos) {
+    return UTEIS.map((k) => {
+      const f = FC + (k - 32) * DF * ESTICA; let re = 0, im = 0;
+      for (const p of caminhos) { const ph = -2 * Math.PI * f * p.L / C0; re += p.a * Math.cos(ph); im += p.a * Math.sin(ph); }
+      return Math.hypot(re, im);
+    });
+  }
+  function caminhosSala(g, P) {
+    const m = g.mpp, d0 = (g.B.x - g.A.x) * m;
+    const f = fontes(g);
+    const L = (img) => Math.hypot(g.B.x - img.x, g.B.y - img.y) * m;
+    const cs = [{ L: d0, a: 1 }, { L: L(f[1]), a: 0.62 }, { L: L(f[2]), a: 0.55 }, { L: d0 + 1.7, a: 0.34 }, { L: d0 + 2.6, a: 0.26 }, { L: d0 + 4.1, a: 0.2 }];
+    if (P) {
+      const dl = Math.abs(P.y - g.A.y) * m, entre = P.x > g.A.x && P.x < g.B.x ? 1 : 0;
+      const bloqueio = entre * (1 - suave(0.06, 0.38, dl));
+      cs[0].a *= 1 - 0.7 * bloqueio;
+      cs.push({ L: (Math.hypot(P.x - g.A.x, P.y - g.A.y) + Math.hypot(g.B.x - P.x, g.B.y - P.y)) * m, a: 0.42 * P.presenca });
+    }
+    return cs;
+  }
+
+  function desenharSala(g, tl, env, aparecer) {
+    const { sala } = g;
+    c.save(); c.globalAlpha = env;
+    // paredes, com hachura de desenho técnico
+    const pw = sai(aparecer / 1.2);
+    c.strokeStyle = cor(INK); c.lineWidth = Math.max(1.2, U * 0.16);
+    for (const yy of [sala.y0, sala.y1]) {
+      c.beginPath(); c.moveTo(sala.x0, yy); c.lineTo(sala.x0 + (sala.x1 - sala.x0) * pw, yy); c.stroke();
+      c.save(); c.strokeStyle = cor(DIM); c.lineWidth = 1; const dir = yy === sala.y0 ? -1 : 1;
+      for (let x = sala.x0; x < sala.x0 + (sala.x1 - sala.x0) * pw; x += 1.3 * U) { c.beginPath(); c.moveTo(x, yy); c.lineTo(x + 0.9 * U, yy + dir * 0.9 * U); c.stroke(); }
+      c.restore();
+    }
+    rotuloCanvas('Parede', sala.x1, sala.y0 - 2 * U, 'right', suave(0.8, 1.6, aparecer));
+    rotuloCanvas('Parede', sala.x1, sala.y1 + 2 * U, 'right', suave(0.8, 1.6, aparecer));
+    c.restore();
+  }
+  function desenharOndas(g, tempoOndas, env, frente) {
+    const { sala } = g, lam = 4.4 * U, vel = lam * 0.9, avanco = tempoOndas * vel;
+    const maxR = Math.hypot(sala.x1 - sala.x0, (sala.y1 - sala.y0) * 3);
+    c.save(); c.beginPath(); c.rect(sala.x0, sala.y0, sala.x1 - sala.x0, sala.y1 - sala.y0); c.clip();
+    c.lineWidth = Math.max(1, U * 0.11);
+    for (const f of fontes(g)) {
+      for (let r = avanco % lam; r < Math.min(maxR, frente); r += lam) {
+        if (r < 1) continue;
+        const a = f.a * env * (1 - r / maxR) * suave(0, lam * 1.5, frente - r);
+        if (a <= 0.01) continue;
+        c.strokeStyle = cor(INK, a); c.beginPath(); c.arc(f.x, f.y, r, 0, Math.PI * 2); c.stroke();
+      }
+    }
+    c.restore();
+  }
+  function tracejado(pts, cr, alfa, larg, progresso) {
+    let total = 0; for (let i = 1; i < pts.length; i++) total += Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y);
+    c.save(); c.strokeStyle = cor(cr, alfa); c.lineWidth = larg; c.setLineDash([U * 0.7, U * 0.55]);
+    let resta = total * progresso; c.beginPath(); c.moveTo(pts[0].x, pts[0].y);
+    for (let i = 1; i < pts.length && resta > 0; i++) {
+      const p = pts[i - 1], q = pts[i], d = Math.hypot(q.x - p.x, q.y - p.y), t = Math.min(1, resta / d);
+      c.lineTo(p.x + (q.x - p.x) * t, p.y + (q.y - p.y) * t); resta -= d;
+    }
+    c.stroke(); c.restore();
+  }
+  function desenharEspectro(g, valores, fantasma, env, aparecer) {
+    const { esp } = g, n = valores.length, larg = esp.x1 - esp.x0, alt = esp.y1 - esp.y0;
+    const topoV = Math.max(...fantasma) * 1.45;
+    c.save(); c.globalAlpha = env * suave(0, 1, aparecer);
+    rotuloCanvas('O que a placa B mede', esp.x0, esp.y0 - 2.2 * U);
+    c.strokeStyle = cor(DIM, 0.6); c.lineWidth = 1; c.beginPath(); c.moveTo(esp.x0, esp.y1); c.lineTo(esp.x1, esp.y1); c.stroke();
+    rotuloCanvas('64 frequências', esp.x0, esp.y1 + 2 * U);
+    const passo = larg / n, cresce = sai((aparecer - 0.2) / 1.4);
+    c.strokeStyle = cor(INK); c.lineWidth = Math.max(1.5, passo * 0.5); c.lineCap = 'butt';
+    for (let i = 0; i < n; i++) {
+      const atraso = clamp(cresce * 1.6 - (i / n) * 0.6);
+      const h = (valores[i] / topoV) * alt * sai(atraso), x = esp.x0 + passo * (i + 0.5);
+      c.beginPath(); c.moveTo(x, esp.y1); c.lineTo(x, esp.y1 - h); c.stroke();
+    }
+    // a sala vazia, tracejada, para comparar
+    c.strokeStyle = cor(LARANJA, 0.95); c.lineWidth = Math.max(1.2, U * 0.14); c.setLineDash([U * 0.5, U * 0.4]);
+    c.beginPath();
+    for (let i = 0; i < n; i++) { const x = esp.x0 + passo * (i + 0.5), y = esp.y1 - (fantasma[i] / topoV) * alt * cresce; i ? c.lineTo(x, y) : c.moveTo(x, y); }
+    c.stroke(); c.setLineDash([]);
+    c.restore();
+  }
+  function pessoaDeCima(x, y, s, fase, alfa) {
+    c.save(); c.globalAlpha *= alfa; c.translate(x, y);
+    const balanco = Math.sin(fase) * 0.55 * s;
+    c.fillStyle = cor(BG); c.strokeStyle = cor(INK); c.lineWidth = Math.max(1.3, s * 0.12);
+    // braços (balançam), ombros, cabeça; andando para baixo
+    for (const lado of [-1, 1]) { c.beginPath(); c.ellipse(lado * 1.55 * s, lado * balanco, 0.42 * s, 0.8 * s, 0, 0, 7); c.fill(); c.stroke(); }
+    c.beginPath(); c.ellipse(0, 0, 1.55 * s, 0.72 * s, 0, 0, 7); c.fill(); c.stroke();
+    c.beginPath(); c.arc(0, 0.12 * s, 0.62 * s, 0, 7); c.fill(); c.stroke();
+    c.beginPath(); c.moveTo(-0.18 * s, 0.68 * s); c.lineTo(0, 0.86 * s); c.lineTo(0.18 * s, 0.68 * s); c.stroke();   // o nariz aponta para onde anda
+    c.restore();
+  }
+
+  let pegadas = [];
+  function cenaSala(tl, env, comPessoa) {
+    const g = geo(), aparecer = comPessoa ? 9 : tl;
+    const tempoOndas = comPessoa ? tl + 14 : tl;          // as ondas continuam da cena anterior
+    desenharSala(g, tl, env, aparecer);
+    const frente = comPessoa ? 1e5 : Math.max(0, (tl - 1.4) * 34 * U);
+    desenharOndas(g, tempoOndas, env, frente);
+    // caminhos
+    const f = fontes(g), pt = pontoReflexo(f[1], g.B, g.sala.y0), pb = pontoReflexo(f[2], g.B, g.sala.y1);
+    const pc = comPessoa ? 1 : suave(3.6, 6.4, tl);
+    let P = null;
+    if (comPessoa) {
+      const andar = clamp((tl - 1.2) / 9.6), s = g.s;
+      P = { x: g.A.x + (g.B.x - g.A.x) * 0.44, y: g.sala.y0 + 2.6 * s + (g.sala.y1 - g.sala.y0 - 5.2 * s) * andar, presenca: suave(0.4, 1.4, tl) * (1 - suave(10.8, 11.8, tl)) };
+    }
+    const dl = P ? Math.abs(P.y - g.A.y) * g.mpp : 9;
+    const bloq = P ? (1 - suave(0.06, 0.38, dl)) * P.presenca : 0;
+    c.save(); c.globalAlpha = env;
+    tracejado([g.A, pt, g.B], DIM, 0.85, Math.max(1, U * 0.12), pc);
+    tracejado([g.A, pb, g.B], DIM, 0.85, Math.max(1, U * 0.12), pc);
+    tracejado([g.A, g.B], LARANJA, 1 - 0.75 * bloq, Math.max(1.4, U * 0.18), pc);
+    if (pc > 0.9 && !comPessoa) {
+      rotuloCanvas('direto', (g.A.x + g.B.x) / 2, g.A.y + 1.8 * U, 'center', suave(6, 7, tl), LARANJA);
+      rotuloCanvas('reflexo', pt.x, pt.y + 2.2 * U, 'center', suave(6.2, 7.2, tl));
+      rotuloCanvas('reflexo', pb.x, pb.y - 2.2 * U, 'center', suave(6.4, 7.4, tl));
+    }
+    if (P && P.presenca > 0.02) {
+      tracejado([g.A, P, g.B], LARANJA, 0.75 * P.presenca, Math.max(1, U * 0.12), 1);
+      // a pessoa também espalha a onda
+      const lam = 4.4 * U, av = (tl * lam * 0.9) % lam;
+      c.save(); c.lineWidth = 1;
+      for (let r = av; r < 14 * U; r += lam) { c.strokeStyle = cor(LARANJA, 0.4 * P.presenca * (1 - r / (14 * U))); c.beginPath(); c.arc(P.x, P.y, r + g.s * 1.6, 0, 7); c.stroke(); }
+      c.restore();
+      // pegadas
+      const passoT = 0.5, nPasso = Math.floor(tl / passoT);
+      if (!pegadas.length || pegadas[pegadas.length - 1].n !== nPasso) pegadas.push({ n: nPasso, x: P.x + (nPasso % 2 ? 0.7 : -0.7) * g.s, y: P.y - 0.4 * g.s, t: tl });
+      for (const pe of pegadas) { const a = (1 - clamp((tl - pe.t) / 3)) * 0.5 * env; if (a > 0) { c.fillStyle = cor(DIM, a); c.beginPath(); c.ellipse(pe.x, pe.y, 0.28 * g.s, 0.5 * g.s, 0, 0, 7); c.fill(); } }
+      pegadas = pegadas.filter((pe) => tl - pe.t < 3.2 && pe.t <= tl);
+      pessoaDeCima(P.x, P.y, g.s, tl * Math.PI * 2, P.presenca);
+    } else if (!comPessoa) pegadas = [];
+    placa(g.A.x, g.A.y, g.s, 'A', comPessoa ? 1 : suave(0.8, 1.6, tl));
+    placa(g.B.x, g.B.y, g.s, 'B', comPessoa ? 1 : suave(1.0, 1.8, tl));
+    c.restore();
+    // espectro
+    const fantasma = espectro(caminhosSala(g, null));
+    const valores = P ? espectro(caminhosSala(g, P)) : fantasma.map((v, i) => v * (1 + 0.012 * Math.sin(tl * 3 + i)));
+    desenharEspectro(g, valores, fantasma, env, comPessoa ? 9 : tl - 7.4);
+    // ligação B → painel
+    const ap = comPessoa ? 1 : suave(7.6, 8.6, tl);
+    if (ap > 0) {
+      c.save(); c.globalAlpha = env * ap; c.strokeStyle = cor(DIM, 0.7); c.lineWidth = 1; c.setLineDash([2, 3]);
+      c.beginPath();
+      if (retrato) { c.moveTo(g.B.x, g.B.y + 2.2 * g.s); c.lineTo(g.B.x, g.esp.y0 - 4 * U); }
+      else { c.moveTo(g.B.x + 1.6 * g.s, g.B.y); c.lineTo(g.esp.x0 - 1.4 * U, g.B.y); }
+      c.stroke(); c.restore();
+    }
+  }
+
+  /* =============== Cena 4: o sinal real, como na tela do estande =============== */
+  const LINHAS = 48, REALCE = 3, INICIO = 15.4, FIM = 26.2;
+  function regiaoPilha() {
+    return retrato ? { x0: 0, x1: W, y0: 13 * U, y1: H * 0.64 } : { x0: W * 0.4, x1: W - 1.6 * U, y0: 9 * U, y1: H - 11 * U };
+  }
+  function cenaReal(tl, env) {
+    const r = regiaoPilha(), Wr = r.x1 - r.x0, Hr = r.y1 - r.y0;
+    // tempo da gravação: enche a pilha (0–2,4 s), toca em tempo real (2,4–13,2 s) e segura
+    const tg = tl < 2.4 ? INICIO : Math.min(FIM, INICIO + (tl - 2.4));
+    const idx = tg / 0.1, ultimo = Math.min(N - 1, Math.floor(idx)), frac = tl < 2.4 ? 0 : idx - Math.floor(idx);
+    const enchendo = tl < 2.4 ? Math.floor(sai(tl / 2.4) * LINHAS) : LINHAS;
+    invAlvo = tl > 2.4 && tl < 13.6 && LEIT[ultimo].mov ? 1 : 0;
+    const topo = r.y0 + Hr * 0.2, base = r.y1, passo = (base - topo) / LINHAS, altura = passo * 7;
+    const margem = Wr * 0.12, largura = Wr - 2 * margem;
+    c.save(); c.globalAlpha = env; c.lineJoin = 'round';
+    c.beginPath(); c.rect(r.x0, r.y0, Wr, Hr + U); c.clip();   // nada sobe por cima dos textos do topo
+    c.strokeStyle = cor(INK); c.fillStyle = cor(BG);
+    const ls = [];
+    for (let i = ultimo - enchendo + 1; i <= ultimo; i++) if (i >= 0) ls.push(LEIT[i]);
+    for (let i = 0; i < ls.length; i++) {
+      const y0 = base - (ls.length - 1 - i + frac) * passo;
+      const { a, d } = ls[i], uteis = []; let soma = 0;
+      for (let k = 0; k < K; k++) if (a[k] > 0.5) { uteis.push(k); soma += a[k]; }
+      if (uteis.length < 3) continue;
+      const media = soma / uteis.length;
+      c.beginPath(); c.moveTo(r.x0, y0); c.lineTo(r.x0 + margem, y0);
+      const pts = [];
+      for (let j = 0; j < uteis.length; j++) {
+        const k0 = uteis[Math.max(0, j - 1)], k = uteis[j], k1 = uteis[Math.min(uteis.length - 1, j + 1)];
+        const forma = (a[k0] + 2 * a[k] + a[k1]) / 4, tremor = (d[k0] + 2 * d[k] + d[k1]) / 4;
+        const relevo = Math.max(0, forma / media - 0.3 + (REALCE * tremor) / media);
+        const borda = Math.sin((Math.PI * (j + 0.5)) / uteis.length);
+        pts.push(r.x0 + margem + (largura * (j + 0.5)) / uteis.length, y0 - relevo * altura * borda);
+      }
+      for (let q = 0; q < pts.length; q += 2) c.lineTo(pts[q], pts[q + 1]);
+      c.lineTo(r.x1 - margem, y0); c.lineTo(r.x1, y0);
+      c.closePath(); c.fill();
+      c.beginPath(); c.moveTo(r.x0, y0); c.lineTo(r.x0 + margem, y0);
+      for (let q = 0; q < pts.length; q += 2) c.lineTo(pts[q], pts[q + 1]);
+      c.lineTo(r.x1 - margem, y0); c.lineTo(r.x1, y0);
+      c.lineWidth = Math.max(1, U * 0.13) * (i === ls.length - 1 ? 2 : 1);
+      c.stroke();
+    }
+    c.restore();
+    // o relógio da gravação
+    rotuloCanvas(`gravação · ${tg.toFixed(1).replace('.', ',')} s`, r.x1 - 2 * U, r.y1 + 3.2 * U, 'right', env * suave(2, 3, tl));
+    return LEIT[ultimo].mov && tl > 2.4 && tl < 13.6;
+  }
+
+  /* =============== Cena 5: os resultados (fundo calmo) =============== */
+  function cenaResultados(tl, env) {
+    c.save(); c.globalAlpha = env * 0.22; c.strokeStyle = cor(INK); c.lineWidth = 1;
+    const n = 26;
+    for (let k = 0; k < n; k++) {
+      const yb = H * 0.14 + (H * 0.74) * k / (n - 1);
+      c.beginPath();
+      for (let x = 0; x <= W; x += 8) { const y = yb - U * 0.5 * Math.sin(x / (9 * U) + k * 0.6 + tl * 0.6); x ? c.lineTo(x, y) : c.moveTo(x, y); }
+      c.stroke();
+    }
+    c.restore();
+  }
+
+  /* =============== Cena 6: a pessoa feita de linhas =============== */
+  function cenaFim(tl, env) {
+    const y0c = retrato ? H * 0.36 : H * 0.47, y1c = retrato ? H * 0.74 : H - 19 * U;
+    const linhas = retrato ? 46 : 42, passo = (y1c - y0c) / (linhas - 1);
+    const ph = Math.min((y1c - y0c) * 0.96, W * (retrato ? 0.5 : 0.24)), pw = ph * MASCARA.w / MASCARA.h;
+    const andar = clamp((tl - 0.6) / 13.4), px = -pw * 1.1 + andar * (W + pw * 2.2), cx = px + pw / 2;
+    const pe = y1c - passo * 0.3, yTopo = pe - ph;
+    const dx = Math.max(3, W / 300), xa = px - pw * 0.05, xb = px + pw * 1.05;
+    c.save(); c.globalAlpha = env; c.lineJoin = 'round'; c.lineCap = 'round';
+    for (let k = 0; k < linhas; k++) {
+      const yb = y0c + k * passo;
+      const pts = [];
+      for (let x = 0; x <= W + dx; x += dx) {
+        let y = yb - passo * 0.13 * (Math.sin(x / 70 + k * 0.7 + tl * 0.5) + 0.6 * Math.sin(x / 26 - k * 1.3 + tl * 0.9));
+        const ad = Math.abs(x - cx);
+        y -= passo * 0.55 * Math.exp(-ad / (pw * 1.8)) * Math.sin(ad / (pw * 0.15) - tl * 5);
+        if (x > xa && x < xb) { const m = amostra((x - px) / pw, (yb - yTopo) / ph), s = clamp((m - 0.3) / 0.4), corpo = s * s * (3 - 2 * s); y -= passo * 1.3 * corpo + passo * 0.5 * m * (1 - corpo); }
+        pts.push(x, y);
+      }
+      c.beginPath(); for (let q = 0; q < pts.length; q += 2) q ? c.lineTo(pts[q], pts[q + 1]) : c.moveTo(pts[q], pts[q + 1]);
+      c.lineTo(W + dx, yb + passo * 1.6); c.lineTo(0, yb + passo * 1.6); c.closePath(); c.fillStyle = cor(BG); c.fill();   // tapa só a faixa logo abaixo
+      c.beginPath(); for (let q = 0; q < pts.length; q += 2) q ? c.lineTo(pts[q], pts[q + 1]) : c.moveTo(pts[q], pts[q + 1]);
+      c.strokeStyle = cor(INK, 0.5 + 0.45 * k / linhas); c.lineWidth = Math.max(1, U * 0.12) * (k === linhas - 1 ? 1.8 : 1); c.stroke();
+    }
+    c.beginPath();
+    CONTORNO.forEach(([a, b], i) => { const X = px + a * pw, Y = yTopo + b * ph; i ? c.lineTo(X, Y) : c.moveTo(X, Y); });
+    c.closePath(); c.strokeStyle = cor(INK, 0.95); c.lineWidth = Math.max(1.4, U * 0.17); c.stroke();
+    // as placas, nas pontas
+    const yp = y0c + (y1c - y0c) * 0.52;
+    placa(4.4 * U + U, yp, U * 0.95, 'A', suave(1, 2, tl));
+    placa(W - 4.4 * U - U, yp, U * 0.95, 'B', suave(1.2, 2.2, tl));
+    c.restore();
+  }
+
+  /* ---------------- textos, capítulos e quadro ---------------- */
+  const qs = [...document.querySelectorAll('.q')].map((el) => ({ el, a: +el.dataset.a, b: +el.dataset.b }));
+  const capEl = document.getElementById('capitulos');
+  capEl.innerHTML = CENAS.map((s, i) => `<div><span>${String(i + 1).padStart(2, '0')}</span>${s.nome}<i></i></div>`).join('');
+  const capDivs = [...capEl.children], rotulo = document.getElementById('rotulo'), palavra = document.getElementById('palavra');
+  let rotuloAtual = null, palavraAtual = null, antes = performance.now(), inicio = performance.now();
+
+  function quadro(agora) {
+    const dt = Math.min(0.1, (agora - antes) / 1000); antes = agora;
+    const t = T_FIXO !== null ? T_FIXO : ((agora - inicio) / 1000) % CICLO;
+    const cena = CENAS.find((s) => t >= s.a && t < s.b) || CENAS[0];
+    const tl = t - cena.a, dur = cena.b - cena.a;
+    const env = suave(0, 0.9, tl) * (1 - suave(dur - 0.9, dur, tl));
+    invAlvo = 0;
+    // cores do quadro (a inversão segue o detector na cena do sinal real)
+    BG = mix(NOITE, LUZ, inv); INK = mix(LUZ, NOITE, inv); DIM = mix(APAGADO, APAGADO_CLARO, inv);
+    c.fillStyle = cor(BG); c.fillRect(0, 0, W, H);
+    let movimento = false;
+    if (cena.id === 'onda') cenaOnda(tl, cena.id === 'onda' && tl < 0.9 ? 1 : env);
+    else if (cena.id === 'caminhos') cenaSala(tl, env, false);
+    else if (cena.id === 'movimento') cenaSala(tl, env, true);
+    else if (cena.id === 'real') movimento = cenaReal(tl, env);
+    else if (cena.id === 'resultados') cenaResultados(tl, env);
+    else cenaFim(tl, env);
+    inv += (invAlvo - inv) * (1 - Math.exp(-dt / (T_FIXO !== null ? 0.0001 : 0.09)));
+    raiz.setProperty('--bg', cor(BG)); raiz.setProperty('--ink', cor(INK)); raiz.setProperty('--dim', cor(DIM));
+    // textos
+    for (const q of qs) { const on = t >= q.a && t < q.b; if (q.el.classList.contains('on') !== on) q.el.classList.toggle('on', on); }
+    const p = movimento ? 'Movimento' : 'Parado';
+    if (p !== palavraAtual) { palavraAtual = p; palavra.innerHTML = p + '<em>.</em>'; }
+    if (cena.rotulo !== rotuloAtual) { rotuloAtual = cena.rotulo; rotulo.style.opacity = 0; setTimeout(() => { rotulo.textContent = cena.rotulo; rotulo.style.opacity = 1; }, 250); }
+    capDivs.forEach((d, i) => { const s = CENAS[i], ag = s === cena; d.classList.toggle('agora', ag); d.lastChild.style.width = ag ? `${(tl / dur) * 100}%` : (t >= s.b ? '100%' : '0%'); });
+    requestAnimationFrame(quadro);
+  }
+
+  /* ---------------- tela cheia e tela sempre acesa ---------------- */
+  let trava = null;
+  async function manterAcesa() { try { if ('wakeLock' in navigator && !trava) { trava = await navigator.wakeLock.request('screen'); trava.addEventListener('release', () => { trava = null; }); } } catch (e) {} }
+  async function ligar() { try { if (!document.fullscreenElement) await document.documentElement.requestFullscreen({ navigationUI: 'hide' }); } catch (e) {} manterAcesa(); }
+  addEventListener('pointerup', ligar);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) manterAcesa(); });
+
+  medir();
+  const DE = params.has('de') ? parseFloat(params.get('de')) : 0;   // começar no meio do ciclo (só para conferir)
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { inicio = performance.now() - DE * 1000; requestAnimationFrame(quadro); });
+})();
+</script>
+</body></html>
