@@ -45,6 +45,8 @@ Os commits deste repositório aparecem com o autor "Claude" porque foram feitos 
 - [ ] Detecção de movimento simples funcionando e medida
 - [ ] Site da demonstração publicado no Vercel (configurado; falta o primeiro deploy, ver `docs/publicar-vercel.md`)
 - [ ] (Opcional) Classificador, testes de distância/parede, queda simulada
+- [x] Apresentado na **Fecinc 2026** (2 a 4/12): muito bem recebido; o orientador quer inscrever como projeto de extensão do campus
+- [ ] Próximos passos: [docs/proximos-passos.md](docs/proximos-passos.md) (5 GHz, parede em 2D, taxa de acerto, artigo)
 - [x] Apresentado na feira de ciências: **1º lugar**, classificado para a feira de Vitória
 - [x] Firmware próprio v2 (`firmware/`): compila e a tela foi testada com placa simulada
   - [ ] Testado nas placas de verdade (roteiro em `docs/interferencia.md`)

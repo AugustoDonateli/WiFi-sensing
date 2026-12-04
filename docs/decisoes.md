@@ -160,6 +160,14 @@ Registro do que o grupo já decidiu, com a data. Quando uma decisão mudar, a an
 - **Correção:** a primeira versão do documento dizia "6 cm" sem separar os casos. Para alumínio **plano**, 6 cm (½ onda) cancela; os 6 cm valem só para o V de 90°. Corrigido, com a tabela de distâncias.
 - **Compras:** só se o firmware e o refletor não bastarem. Primeira opção: placas com módulo ESP32-WROOM-32U e antena externa (mesmo firmware). Segunda: ESP32-C5 (5 GHz), que precisa de adaptação no firmware e de importação.
 
+## 04/12/2026
+
+### Fecinc 2026: deu certo, e o projeto vira extensão
+- A apresentação na Fecinc foi muito bem recebida. O que mais chamou atenção: **as dinâmicas** (aprender brincando, sem ficar monótono) e a **apresentação fluida** (as passagens e animações da tela).
+- O orientador quer **inscrever o Wave Sense como projeto de extensão do campus** (projeto oficial, com chance de bolsa e certificado).
+- **Próximos passos combinados** (nenhum para já): placa de 5 GHz (o orientador também recomenda), detecção através de parede com visualização 2D, sessões de coleta para a taxa de acerto e um artigo. Detalhes em [docs/proximos-passos.md](proximos-passos.md).
+- **Falta anotar:** como o firmware v2 se saiu nas placas e na feira.
+
 ## 03/12/2026
 
 ### Créditos de IA (regulamento da Fecinc, itens 9 a 11)
