@@ -34,6 +34,12 @@ São duas ideias diferentes de "2D". Vale escolher com o orientador por qual com
 - **Custo:** de 4 a 8 placas ESP32 comuns. Primeiro numa sala, sem parede; depois com a parede.
 - **Na tela:** uma planta da sala vista de cima, com a pessoa aparecendo como uma mancha que se move. A cena "Caminhos" da animação do tablet (`docs/tablet/`) já tem esse visual.
 
+### 3c. Decisões de 10/12/2026
+
+- **O grupo quer fazer o 2D e passar para 5 GHz.** O campus tem algumas placas de 5 GHz. **Falta saber o modelo e quantas são** (ESP32-C5? Raspberry Pi? outro?), porque o programa muda conforme o modelo.
+- **Montagem preferida:** as placas conversando entre si, cada uma falando e escutando em turnos. Com N placas há N×(N−1)/2 caminhos (4 placas: 6; 6 placas: 15), bem mais que com um roteador no meio (N caminhos).
+- **Roteador (opcional):** o grupo tem um roteador de fibra da Vivo (MitraStar GPT-2741GNAC-N2, dual band 2,4/5 GHz). Serve como transmissor para várias placas ao mesmo tempo (cada placa manda ping e mede a resposta, como no exemplo `csi_recv_router` da Espressif) e mostra que funciona com o Wi-Fi de uma casa comum. Usar sem a fibra ligada, com o "Smart Wi-Fi" desligado, canal fixo em 5 GHz (36 a 48) e 20 MHz. Medir CSI no próprio roteador não dá (sistema travado pela operadora).
+
 ## 4. Rigor (para a extensão e para o artigo)
 
 - Fazer as sessões de coleta que faltam (`experimentos/protocolo.md`): umas para ajustar o detector, outras só para testar, com várias pessoas e lugares. Daí sai a **taxa de acerto**, que hoje ainda não existe.
