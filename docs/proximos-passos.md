@@ -50,6 +50,13 @@ O Augusto está **escolhendo a ideia**, sem pressa: conversar e avaliar o possí
 - **Ele não gostou** do corpo desenhado com as linhas do Wi-Fi (tela `ferramentas/esqueleto/`). Não pedir para testar. O que dela pode servir: ler câmera e placa no mesmo relógio.
 - **Limites a lembrar:** uma pessoa por vez; quem fica parado some; mudar móveis pede ensinar de novo; precisa de umas 5 placas. Não comprar nada ainda.
 
+**A ideia que está se formando (conversa de 22/12, ainda não fechada):**
+
+- **Preferida dele: o esconde-esconde.** Também gostou de voltar no tempo e de apontar o iPhone para a parede (este por último).
+- **Visual:** tudo preto e o lugar feito de pontinhos, como no jogo *Scanner Sombre* (inspiração, não cópia). Proposta: quem se mexe acende os pontos em volta; quem para, apaga. Assim o limite do sistema (só percebe movimento) vira a regra do jogo.
+- **Requisito novo, dele: dar para mostrar a um professor e concorrer em edital.** Então não pode depender da casa dele. Proposta: um kit de 5 placas que se monta em qualquer sala, o lugar escaneado na hora com o iPhone, só a calibração de "sala vazia" (sem ensinar o lugar), e uma gravação real aberta por link para quem não pode ver ao vivo.
+- **A dúvida que decide tudo:** quanto se erra num lugar novo sem ensinar. O Ghostline (6 ESP32-S3, sem treino) acertou com até 2 m em cerca de metade das vezes, pelo resumo. Serve também como pergunta de pesquisa para o edital.
+
 ### 3d. Decisões de 22/12/2026
 
 Passadas as feiras, o Augusto quer levar o projeto para um lado mais pessoal: algo **ao vivo e visual**, que reage na hora.
