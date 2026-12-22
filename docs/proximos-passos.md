@@ -40,6 +40,21 @@ São duas ideias diferentes de "2D". Vale escolher com o orientador por qual com
 - **Montagem preferida:** as placas conversando entre si, cada uma falando e escutando em turnos. Com N placas há N×(N−1)/2 caminhos (4 placas: 6; 6 placas: 15), bem mais que com um roteador no meio (N caminhos).
 - **Roteador (opcional):** o grupo tem um roteador de fibra da Vivo (MitraStar GPT-2741GNAC-N2, dual band 2,4/5 GHz). Serve como transmissor para várias placas ao mesmo tempo (cada placa manda ping e mede a resposta, como no exemplo `csi_recv_router` da Espressif) e mostra que funciona com o Wi-Fi de uma casa comum. Usar sem a fibra ligada, com o "Smart Wi-Fi" desligado, canal fixo em 5 GHz (36 a 48) e 20 MHz. Medir CSI no próprio roteador não dá (sistema travado pela operadora).
 
+### 3d. Decisões de 22/12/2026 (a direção de agora)
+
+Passadas as feiras, o Augusto quer levar o projeto para um lado mais pessoal: algo **ao vivo e visual**, que reage na hora.
+
+- **Alvo principal: o esqueleto ao vivo, só com Wi-Fi, através da parede.** É a continuação do que começou em outubro (3a). A referência é o RF-Pose (MIT, 2018); não é da NASA. O da NASA é o FINDER, que acha batimentos e respiração.
+- **O "ir além": o fantasma na sala.** O quarto escaneado em 3D com o iPhone, e o corpo de luz aparecendo nele ao vivo. Depois, voltar no tempo para ver o rastro.
+- **Pronto em 22/12:** a tela `ferramentas/esqueleto/esqueleto-ao-vivo.html`, que resolve o que travou em outubro (casar vídeo e Wi-Fi no mesmo relógio): a mesma página lê a webcam e a placa, grava, treina e mostra ao vivo. **Falta usar com as placas de verdade.**
+- **Orçamento: cerca de R$ 150.** Ordem combinada com os números da simulação (tabela no README da pasta):
+  1. testar com as 2 placas que já existem, sem gastar nada;
+  2. se passar do chute, comprar um **kit de 3 ESP32 comuns** (visto a ~R$ 136 no Mercado Livre; conferir) e chegar a 5 placas e 10 caminhos;
+  3. as placas de 5 GHz ficam para depois: uma ESP32-C5 custava mais de R$ 150 em novembro, e na simulação trocar só a frequência, com 2 placas, não ajudou. As do campus continuam valendo se o modelo servir (falta uma foto delas).
+- **Depois do primeiro teste real:** firmware em que várias placas falam em turnos; pose em 3D (a tela já guarda os pontos em 3D da câmera); a sala escaneada.
+- **Descartadas por ele:** fotografar objeto parado com Wi-Fi, radar de tela redonda, pintar o Wi-Fi com LED, sala como instrumento.
+- **Achado de passagem:** nas gravações de 15/10, o ritmo de quem anda (a velocidade do eco) aparece mesmo atrás da parede. É uma gravação só; pode ajudar o esqueleto e o fantasma.
+
 ## 4. Rigor (para a extensão e para o artigo)
 
 - Fazer as sessões de coleta que faltam (`experimentos/protocolo.md`): umas para ajustar o detector, outras só para testar, com várias pessoas e lugares. Daí sai a **taxa de acerto**, que hoje ainda não existe.
@@ -52,6 +67,8 @@ São duas ideias diferentes de "2D". Vale escolher com o orientador por qual com
 - Trocar o título do README ("JACITEC 2026") e gerar de novo o `docs/colinha.pdf`.
 - Confirmar com o grupo como o firmware v2 se saiu nas placas e na feira, e anotar em `docs/decisoes.md`.
 
-## Referência
+## Referências
 
 WILSON, J.; PATWARI, N. Radio tomographic imaging with wireless networks. **IEEE Transactions on Mobile Computing**, v. 9, n. 5, p. 621-632, 2010.
+
+ZHAO, M. et al. Through-wall human pose estimation using radio signals. **IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)**, 2018.

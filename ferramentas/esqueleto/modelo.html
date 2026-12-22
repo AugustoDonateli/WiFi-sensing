@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wave Sense: esqueleto ao vivo</title>
+<style>
+/*FONTES*/
+:root { --papel: #f4f2ed; --meio: #a3a09a; --traco: #35332f; --aviso: #ffcf33; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; background: #000; color: var(--papel); font: 400 15px/1.45 'Geist', system-ui, sans-serif; }
+body { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 14px; padding: 18px 24px 20px; min-height: 100vh; }
+header { display: flex; align-items: baseline; gap: 20px; flex-wrap: wrap; }
+h1 { font: 400 32px/1 'Instrument Serif', Georgia, serif; }
+.estado { margin-left: auto; font: 400 13px/1.4 'Geist Mono', ui-monospace, monospace; color: var(--meio); font-variant-numeric: tabular-nums; }
+.simulado { background: var(--aviso); color: #000; padding: 3px 9px; font-weight: 500; font-size: 13px; }
+main { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; min-height: 0; }
+main.so-wifi { grid-template-columns: 1fr; }
+main.so-wifi #painel-camera { display: none; }
+figure { position: relative; border: 1px solid var(--traco); min-height: 0; overflow: hidden; }
+figure canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+figcaption { position: absolute; left: 14px; top: 11px; font-size: 14px; color: var(--papel); text-shadow: 0 0 6px #000, 0 0 2px #000; }
+.recado { position: absolute; left: 14px; right: 14px; bottom: 12px; color: var(--meio); font-size: 14px; text-shadow: 0 0 6px #000, 0 0 2px #000; }
+video { display: none; }
+footer { display: flex; align-items: center; gap: 12px 18px; flex-wrap: wrap; min-height: 76px; }
+#frase { flex: 1 1 340px; font: 400 21px/1.3 'Instrument Serif', Georgia, serif; }
+#detalhe { display: block; font: 400 13.5px/1.45 'Geist', system-ui, sans-serif; color: var(--meio); margin-top: 3px; }
+.botoes { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: flex-end; }
+button { font: 500 15px/1 'Geist', system-ui, sans-serif; color: var(--papel); background: none; border: 1px solid #5b5852; padding: 12px 16px; cursor: pointer; }
+button:hover { border-color: var(--papel); }
+button.principal { background: var(--papel); color: #000; border-color: var(--papel); }
+button.quieto { border-color: transparent; color: var(--meio); padding: 12px 8px; }
+button.quieto:hover { color: var(--papel); }
+button:disabled { opacity: .4; cursor: default; }
+button:focus-visible { outline: 2px solid var(--aviso); outline-offset: 2px; }
+#ordem { position: fixed; inset: 0; display: none; place-content: center; text-align: center; background: rgba(0, 0, 0, .8); gap: 22px; padding: 5vw; z-index: 5; }
+#ordem.aberta { display: grid; }
+#ordem strong { font: 400 clamp(52px, 10vw, 150px)/1 'Instrument Serif', Georgia, serif; text-wrap: balance; }
+#ordem p { color: var(--meio); font-size: 18px; }
+#ordem button { justify-self: center; }
+#barra { height: 3px; background: var(--traco); width: min(70vw, 900px); justify-self: center; }
+#barra i { display: block; height: 100%; width: 0; background: var(--papel); }
+[hidden] { display: none !important; }
+@media (max-width: 820px) { body { padding: 14px 16px; } main { grid-template-columns: 1fr; grid-auto-rows: 44vh; } main.so-wifi { grid-auto-rows: 70vh; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Esqueleto ao vivo</h1>
+  <span class="simulado" id="selo" hidden>SIMULAÇÃO: sinal inventado a partir da câmera</span>
+  <span class="estado" id="estado" role="status"></span>
+</header>
+<main id="palco">
+  <figure id="painel-camera"><canvas id="tela-camera"></canvas><figcaption>O que a câmera vê</figcaption><p class="recado" id="recado-camera"></p></figure>
+  <figure><canvas id="tela-wifi"></canvas><figcaption>O que o Wi-Fi adivinha</figcaption><p class="recado" id="recado-wifi"></p></figure>
+</main>
+<footer>
+  <p id="frase" aria-live="polite"><span id="frase-texto"></span><span id="detalhe"></span></p>
+  <div class="botoes" id="botoes"></div>
+</footer>
+<div id="ordem" role="dialog" aria-label="Gravação"><strong id="ordem-texto" aria-live="assertive"></strong><div id="barra"><i></i></div><p id="ordem-info"></p><button id="parar" type="button">Parar e jogar fora</button></div>
+<video id="video" playsinline muted></video>
+<input type="file" id="arquivo" accept=".json" multiple hidden>
+<script>/*APRENDER*/</script>
+<script>/*SIMULAR*/</script>
+<script>
+'use strict';
+const E = window.WaveEsqueleto, $ = (id) => document.getElementById(id);
+const VISAO = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.35';
+const MODELO_POSE = 'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task';
+const parametros = new URLSearchParams(location.search);
+const DURACAO = Number(parametros.get('duracao')) || 90, PREPARO = parametros.has('duracao') ? 1 : 6, RECOMENDADAS = 4;
+const agora = () => performance.now() / 1000;
+
+const app = {
+  portas: [], simulado: false, camera: false, carregandoCamera: false, detector: null, proporcao: 16 / 9,
+  vivo: {},              // enlace → pacotes dos últimos 5 s
+  pose: null,            // último esqueleto da câmera
+  gravando: null, gravacoes: [], salvo: true,
+  resultado: null, treinando: false, soWifi: false,
+  fantasma: null,        // esqueleto adivinhado, já suavizado
+  aviso: '',
+};
+
+/* ---------- sinal ---------- */
+function receber(nome, p, t) {
+  const a = E.amplitudes(p.iq);
+  if (!a) return;
+  const fila = app.vivo[nome] || (app.vivo[nome] = []);
+  fila.push({ t, a, rssi: p.rssi });
+  while (fila.length && fila[0].t < t - 5) fila.shift();
+  if (app.gravando && app.gravando.valendo) {
+    const e = app.gravando.enlaces;
+    (e[nome] || (e[nome] = [])).push({ t, rssi: p.rssi, id: p.id, iq: p.iq });
+  }
+}
+async function conectarPlaca() {
+  if (!('serial' in navigator)) { avisar('A USB só funciona no Chrome ou no Edge do computador.'); return; }
+  let porta;
+  try { porta = await navigator.serial.requestPort(); } catch (e) {
+    if (e.name !== 'NotFoundError') avisar(`O navegador bloqueou a USB (${e.message}).`);
+    return;
+  }
+  if (app.portas.some((p) => p.porta === porta)) { avisar('Essa placa já está ligada.'); return; }
+  try { await porta.open({ baudRate: 921600, bufferSize: 1048576 }); } catch (e) {
+    avisar(`Não consegui abrir a placa. Feche a outra tela ou programa que esteja usando a USB. (${e.message})`); return;
+  }
+  const reg = { porta, numero: app.portas.length + 1, relogios: {} };
+  app.portas.push(reg); app.aviso = ''; desenharBotoes();
+  const dec = new TextDecoder(); let resto = '';
+  try {
+    const leitor = porta.readable.getReader();
+    for (;;) {
+      const { value, done } = await leitor.read();
+      if (done) break;
+      const chegou = agora();
+      resto += dec.decode(value, { stream: true });
+      let i;
+      while ((i = resto.indexOf('\n')) >= 0) {
+        const p = E.lerPacote(resto.slice(0, i)); resto = resto.slice(i + 1);
+        if (!p) continue;
+        if (p.longo && !reg.antigo) { reg.antigo = true; avisar('Esta placa está com o firmware antigo, que atrasa o sinal. Funciona, mas com o firmware v2 aprende melhor.'); }
+        const nome = `placa${reg.numero}<-${p.mac}`;
+        receber(nome, p, (reg.relogios[nome] || (reg.relogios[nome] = new E.Relogio())).converter(p.tPlaca, chegou));
+      }
+      if (resto.length > 200000) resto = '';
+    }
+  } catch (e) { avisar('A placa parou de mandar. O cabo soltou?'); }
+  app.portas = app.portas.filter((p) => p !== reg);
+  try { await porta.close(); } catch (e) { /* já fechou */ }
+  desenharBotoes();
+}
+function simular() {
+  app.simulado = true; $('selo').hidden = false; app.aviso = '';
+  const ale = E.sorteio(5), ecos = WaveSimular.ecosDaSala(ale); let id = 0;
+  setInterval(() => {
+    const p = app.pose; if (!p || agora() - p.t > 0.5) return;
+    const m = E.PONTOS.map((_, j) => (p.p[j * 3 + 2] > 0.5 ? [(p.p[j * 3] - app.proporcao / 2) * 2.2, p.p[j * 3 + 1] * 2.2] : null));
+    receber('simulado', { iq: WaveSimular.csi(m, [-1, 1.1, 0], [1, 0.8, 0], ecos, ale), rssi: -60, id: id++ }, agora());
+  }, 14);
+  desenharBotoes();
+}
+function leiturasPorS() {
+  const t = agora(), taxas = Object.values(app.vivo).map((f) => f.filter((p) => p.t > t - 2).length / 2);
+  return taxas.length ? Math.min(...taxas) : 0;
+}
+
+/* ---------- câmera ---------- */
+const video = $('video');
+async function ligarCamera() {
+  app.carregandoCamera = true; app.aviso = ''; desenharBotoes();
+  try {
+    const fluxo = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30 } }, audio: false });
+    video.srcObject = fluxo; await video.play();
+    app.proporcao = video.videoWidth / video.videoHeight;
+    if (!app.detector) {
+      const v = await import(`${VISAO}/vision_bundle.mjs`);
+      const base = await v.FilesetResolver.forVisionTasks(`${VISAO}/wasm`);
+      const criar = (delegate) => v.PoseLandmarker.createFromOptions(base, { baseOptions: { modelAssetPath: MODELO_POSE, delegate }, runningMode: 'VIDEO', numPoses: 1 });
+      try { app.detector = await criar('GPU'); } catch (e) { app.detector = await criar('CPU'); }
+    }
+    app.camera = true; app.soWifi = false; $('palco').classList.remove('so-wifi');
+    proximoQuadro();
+  } catch (e) {
+    pararCamera();
+    avisar(e.name === 'NotAllowedError' ? 'O navegador não deixou usar a câmera. Clique no cadeado, ao lado do endereço, e permita.'
+      : e.name === 'NotFoundError' ? 'Nenhuma câmera encontrada neste computador.'
+        : `Não consegui preparar a câmera. Na primeira vez precisa de internet. (${e.message})`);
+  }
+  app.carregandoCamera = false; desenharBotoes();
+}
+function pararCamera() {
+  if (video.srcObject) for (const f of video.srcObject.getTracks()) f.stop();
+  video.srcObject = null; app.camera = false; app.pose = null;
+}
+function proximoQuadro() {
+  if (!app.camera) return;
+  if (video.requestVideoFrameCallback) video.requestVideoFrameCallback((n, m) => umQuadro(m.captureTime || n));
+  else requestAnimationFrame((n) => umQuadro(n));
+}
+let ultimoMs = 0;
+function umQuadro(ms) {
+  if (!app.camera) return;
+  const marca = Math.max(ultimoMs + 1, performance.now()); ultimoMs = marca;
+  try {
+    const r = app.detector.detectForVideo(video, marca);
+    if (r.landmarks.length) {
+      const p = [], m = [];
+      for (const j of E.PONTOS) {
+        const l = r.landmarks[0][j], w = r.worldLandmarks[0][j];
+        const dentro = l.x > -0.02 && l.x < 1.02 && l.y > -0.02 && l.y < 1.02;
+        p.push(l.x * app.proporcao, l.y, dentro ? l.visibility : 0); m.push(w.x, w.y, w.z);
+      }
+      app.pose = { t: ms / 1000, p, m };
+      if (app.gravando && app.gravando.valendo) app.gravando.poses.push(app.pose);
+    } else app.pose = null;
+  } catch (e) { avisar(`O leitor de esqueleto falhou: ${e.message}`); }
+  proximoQuadro();
+}
+
+/* ---------- gravação guiada ---------- */
+const ORDENS = ['Braços para baixo', 'Braço direito para cima', 'Braço esquerdo para cima', 'Os dois braços para cima', 'Braços abertos',
+  'Braço direito para o lado', 'Braço esquerdo para o lado', 'Mãos na cabeça', 'Mexa os braços como quiser'];
+let voz = true;
+function falar(texto) {
+  if (!voz || !('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(texto); u.lang = 'pt-BR'; u.rate = 1.15; speechSynthesis.speak(u);
+}
+const espera = (s) => new Promise((ok) => setTimeout(ok, s * 1000));
+async function gravar() {
+  const g = { criada: new Date().toISOString(), simulado: app.simulado, proporcao: app.proporcao, enlaces: {}, poses: [], ordens: [], valendo: false };
+  app.gravando = g; app.aviso = '';
+  $('ordem').classList.add('aberta'); $('barra').firstChild.style.width = '0'; $('ordem-info').textContent = 'Fique entre as placas, com o corpo aparecendo na câmera.';
+  $('parar').focus();
+  falar('Vá para o lugar');
+  for (let s = PREPARO; s > 0 && app.gravando === g; s--) { $('ordem-texto').textContent = s; await espera(1); }
+  if (app.gravando !== g) return;
+  g.valendo = true; g.inicio = agora();
+  let ultima = -1;
+  while (app.gravando === g && agora() - g.inicio < DURACAO) {
+    let i; do { i = Math.floor(Math.random() * ORDENS.length); } while (i === ultima);
+    ultima = i;
+    g.ordens.push({ t: agora(), texto: ORDENS[i] });
+    $('ordem-texto').textContent = ORDENS[i]; falar(ORDENS[i]);
+    const fim = Math.min(g.inicio + DURACAO, agora() + (i === ORDENS.length - 1 ? 6 : 3));
+    while (app.gravando === g && agora() < fim) {
+      const f = agora() - g.inicio;
+      $('barra').firstChild.style.width = `${100 * f / DURACAO}%`;
+      $('ordem-info').textContent = app.pose ? `Faltam ${Math.max(0, Math.ceil(DURACAO - f))} s` : 'A câmera não está vendo você.';
+      await espera(0.1);
+    }
+  }
+  if (app.gravando !== g) return;
+  g.valendo = false; g.duracao = agora() - g.inicio; app.gravando = null;
+  $('ordem').classList.remove('aberta'); falar('Pronto');
+  const poses = g.poses.length / g.duracao, taxas = Object.values(g.enlaces).map((l) => l.length / g.duracao), taxa = taxas.length ? Math.min(...taxas) : 0;
+  if (poses < 4 || taxa < 8) avisar(`Joguei fora esta gravação: ${poses < 4 ? 'a câmera quase não viu o corpo' : 'chegaram poucas leituras do Wi-Fi'}.`);
+  else {
+    app.gravacoes.push(g); app.salvo = false; app.resultado = null; app.fantasma = null;
+    if (taxa < 25) app.aviso = `Chegaram só ${Math.round(taxa)} leituras por segundo. Serve, mas com mais aprende melhor: aproxime as placas ou troque o canal.`;
+  }
+  desenharBotoes();
+}
+$('parar').addEventListener('click', () => { app.gravando = null; if ('speechSynthesis' in window) speechSynthesis.cancel(); $('ordem').classList.remove('aberta'); desenharBotoes(); });
+
+/* ---------- treino ---------- */
+async function treinar() {
+  app.treinando = true; app.aviso = ''; app.fantasma = null; desenharBotoes();
+  await espera(0.05);
+  try {
+    const r = await E.treinar(app.gravacoes, (m) => { $('detalhe').textContent = `${m}. Leva alguns segundos e a tela pode travar um pouco.`; });
+    if (r.ok) { app.resultado = r; app.resultado.veredito = E.veredito(r); } else { app.resultado = null; app.aviso = r.motivo; }
+  } catch (e) { app.aviso = `O treino falhou: ${e.message}`; }
+  app.treinando = false; desenharBotoes();
+}
+setInterval(() => {
+  if (!app.resultado || app.treinando || app.gravando) return;
+  const r = E.adivinhar(app.resultado.modelo, app.vivo, agora());
+  if (!r) { if (app.fantasma) app.fantasma.vivo = false; return; }
+  const f = app.fantasma;
+  if (!f || !f.vivo) { app.fantasma = { pontos: r.pontos, reconhece: r.reconhece ? 1 : 0, vivo: true }; return; }
+  f.pontos = r.pontos.map((p, j) => (p && f.pontos[j] ? [f.pontos[j][0] + 0.35 * (p[0] - f.pontos[j][0]), f.pontos[j][1] + 0.35 * (p[1] - f.pontos[j][1])] : p));
+  f.reconhece += 0.15 * ((r.reconhece ? 1 : 0) - f.reconhece);
+}, 50);
+
+/* ---------- arquivos ---------- */
+function salvar() {
+  const n4 = (x) => Math.round(x * 1e4) / 1e4;
+  const dados = {
+    formato: 'wave-sense-esqueleto', versao: 1, pontos: E.PONTOS, simulado: app.gravacoes.some((g) => g.simulado),
+    leiame: 'poses: [t, (x, y, visibilidade) x 13, (x, y, z em metros, estimados pela camera) x 13]; enlaces: [t, rssi, id, 128 numeros im/re]',
+    gravacoes: app.gravacoes.map((g) => ({
+      criada: g.criada, simulado: g.simulado, proporcao: n4(g.proporcao), duracao: n4(g.duracao), ordens: g.ordens.map((o) => ({ t: n4(o.t), texto: o.texto })),
+      poses: g.poses.map((p) => [n4(p.t), ...p.p.map(n4), ...p.m.map(n4)]),
+      enlaces: Object.fromEntries(Object.entries(g.enlaces).map(([n, l]) => [n, l.map((p) => [n4(p.t), p.rssi, p.id, ...p.iq])])),
+    })),
+  };
+  const url = URL.createObjectURL(new Blob([JSON.stringify(dados)], { type: 'application/json' })), a = document.createElement('a');
+  a.href = url; a.download = `esqueleto-${dados.simulado ? 'SIMULADO-' : ''}${new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-')}.json`; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 5000); app.salvo = true; desenharBotoes();
+}
+$('arquivo').addEventListener('change', async (ev) => {
+  try {
+    for (const f of ev.target.files) {
+      const d = JSON.parse(await f.text());
+      if (d.formato !== 'wave-sense-esqueleto') throw new Error('o arquivo não é desta tela');
+      const lidas = d.gravacoes.map((g) => Object.assign({}, g, {
+        poses: g.poses.map((v) => ({ t: v[0], p: v.slice(1, 40), m: v.slice(40, 79) })),
+        enlaces: Object.fromEntries(Object.entries(g.enlaces).map(([n, l]) => [n, l.map((v) => ({ t: v[0], rssi: v[1], id: v[2], iq: Int8Array.from(v.slice(3)) }))])),
+      }));
+      if (app.gravacoes.concat(lidas).some((g) => g.simulado !== lidas[0].simulado)) throw new Error('não dá para misturar gravação simulada com gravação de verdade');
+      if (app.simulado !== lidas[0].simulado && (app.simulado || app.portas.length)) throw new Error(app.simulado ? 'a tela está em simulação e o arquivo é de verdade' : 'o arquivo é de simulação');
+      if (lidas[0].simulado) $('selo').hidden = false;
+      app.gravacoes.push(...lidas);
+    }
+    app.resultado = null; app.fantasma = null; app.aviso = '';
+  } catch (e) { app.aviso = `Não abri o arquivo: ${e.message}.`; }
+  ev.target.value = ''; desenharBotoes();
+});
+window.addEventListener('beforeunload', (e) => { if (!app.salvo) { e.preventDefault(); e.returnValue = ''; } });
+
+/* ---------- o que fazer agora ---------- */
+function avisar(m) { app.aviso = m; desenharBotoes(); }
+function desenharBotoes() {
+  const temSinal = app.portas.length || app.simulado, n = app.gravacoes.length, b = [];
+  let frase, detalhe = '';
+  const outra = { t: 'Conectar outra placa', f: conectarPlaca, c: 'quieto' }, abrir = { t: 'Abrir gravações', f: () => $('arquivo').click(), c: 'quieto' };
+  const guardar = { t: app.salvo ? 'Salvar de novo' : 'Salvar gravações', f: salvar, c: app.salvo ? 'quieto' : '' };
+  const cam = { t: app.carregandoCamera ? 'Preparando a câmera…' : 'Ligar a câmera', f: ligarCamera, c: 'principal', d: app.carregandoCamera };
+  if (app.treinando) { frase = 'Aprendendo a ligar o sinal ao seu corpo…'; } else if (!temSinal) {
+    frase = 'Ligue a placa B na USB.'; detalhe = 'A placa A só precisa de energia. Sem placas por perto? Dá para testar com a simulação.';
+    b.push({ t: 'Conectar a placa', f: conectarPlaca, c: 'principal' }, { t: 'Testar sem placa', f: simular }, abrir);
+    if (n >= 1) b.push({ t: 'Treinar', f: treinar });
+  } else if (app.resultado) {
+    frase = app.resultado.veredito.frase;
+    const r = app.resultado, p = (x) => `${Math.round(100 * x)}%`;
+    detalhe = `Medido ${r.separada ? 'numa gravação que ficou fora do treino' : 'no fim da mesma gravação'}. 0% é chutar sempre a mesma pose. Controle com o sinal fora de hora: ${p(r.controle)}.`;
+    if (!app.soWifi && app.camera) b.push({ t: app.simulado ? 'Esconder a câmera' : 'Desligar a câmera', f: soWifi, c: 'principal' }, { t: 'Gravar outra', f: gravar }); else b.push(cam);
+    b.push(guardar);
+  } else if (!app.camera) {
+    frase = 'Agora a câmera, que vai ensinar o Wi-Fi.'; detalhe = 'O vídeo não é gravado: a tela guarda só os pontos do esqueleto.';
+    b.push(cam, outra, abrir); if (n >= 1) b.push({ t: 'Treinar', f: treinar });
+  } else {
+    frase = n === 0 ? 'Fique entre as placas e grave. A voz diz o que fazer.' : n === 1 ? 'Boa. Grave mais uma para já poder treinar.' : `${n} gravações prontas. Com ${Math.max(RECOMENDADAS, n + 1)} aprende melhor.`;
+    detalhe = `Cada gravação leva ${DURACAO} segundos. Não mude nada de lugar entre uma e outra.`;
+    if (n >= 2) b.push({ t: 'Treinar', f: treinar, c: n >= RECOMENDADAS ? 'principal' : '' });
+    b.push({ t: n ? 'Gravar outra' : 'Gravar', f: gravar, c: n >= RECOMENDADAS ? '' : 'principal' });
+    if (n) b.push(guardar); else b.push(outra, abrir);
+    b.push({ t: voz ? 'Voz ligada' : 'Voz desligada', f: () => { voz = !voz; desenharBotoes(); }, c: 'quieto' });
+  }
+  $('frase-texto').textContent = frase; $('detalhe').textContent = app.aviso || detalhe; $('detalhe').style.color = app.aviso ? 'var(--aviso)' : '';
+  $('botoes').replaceChildren(...b.map((x) => { const e = document.createElement('button'); e.type = 'button'; e.textContent = x.t; e.className = x.c || ''; e.disabled = !!x.d; e.addEventListener('click', x.f); return e; }));
+}
+function soWifi() { app.soWifi = true; if (!app.simulado) pararCamera(); $('palco').classList.add('so-wifi'); desenharBotoes(); }
+
+/* ---------- desenho ---------- */
+function preparar(tela) {
+  const dpr = Math.min(2, devicePixelRatio || 1), w = tela.clientWidth, h = tela.clientHeight;
+  if (tela.width !== Math.round(w * dpr) || tela.height !== Math.round(h * dpr)) { tela.width = Math.round(w * dpr); tela.height = Math.round(h * dpr); }
+  const c = tela.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); return { c, w, h };
+}
+// A imagem inteira cabe no painel; os dois lados aparecem espelhados, como num espelho.
+function encaixe(w, h) { const e = Math.min(w / app.proporcao, h); return { e, x0: (w - e * app.proporcao) / 2, y0: (h - e) / 2 }; }
+const ponto = (q, k) => [k.x0 + (app.proporcao - q[0]) * k.e, k.y0 + q[1] * k.e];
+function ossos(c, pontos, k, alfa) {
+  c.globalAlpha = alfa; c.strokeStyle = c.fillStyle = '#fff'; c.lineCap = 'round'; c.lineWidth = Math.max(2, k.e * 0.008);
+  const i = (n) => E.PONTOS.indexOf(n);
+  for (const [a, b] of E.OSSOS) { const p = pontos[i(a)], q = pontos[i(b)]; if (!p || !q) continue; const [x1, y1] = ponto(p, k), [x2, y2] = ponto(q, k); c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); }
+  for (const p of pontos) if (p) { const [x, y] = ponto(p, k); c.beginPath(); c.arc(x, y, k.e * 0.011, 0, 7); c.fill(); }
+  c.globalAlpha = 1;
+}
+function desenharCamera() {
+  const { c, w, h } = preparar($('tela-camera')); c.fillStyle = '#000'; c.fillRect(0, 0, w, h);
+  if (!app.camera) return;
+  const k = encaixe(w, h);
+  c.save(); c.translate(k.x0 + k.e * app.proporcao, k.y0); c.scale(-1, 1); c.globalAlpha = 0.75; c.drawImage(video, 0, 0, k.e * app.proporcao, k.e); c.restore();
+  if (app.pose) ossos(c, E.PONTOS.map((_, j) => (app.pose.p[j * 3 + 2] > 0.5 ? [app.pose.p[j * 3], app.pose.p[j * 3 + 1]] : null)), k, 1);
+}
+// O corpo em volumes simples (pedaços arredondados), para levantar as linhas.
+function volumes(pontos, k) {
+  const g = (n) => { const p = pontos[E.PONTOS.indexOf(n)]; return p && ponto(p, k); }, v = [];
+  const oe = g(11), od = g(12); if (!oe || !od) return v;
+  const larg = Math.max(k.e * 0.1, Math.hypot(oe[0] - od[0], oe[1] - od[1])), meio = [(oe[0] + od[0]) / 2, (oe[1] + od[1]) / 2];
+  const qe = g(23), qd = g(24), base = qe && qd ? [(qe[0] + qd[0]) / 2, (qe[1] + qd[1]) / 2] : [meio[0], k.y0 + k.e * 1.1];
+  const osso = (a, b, r) => { if (a && b) v.push([a[0], a[1], b[0], b[1], r]); };
+  osso([meio[0], meio[1] + larg * 0.3], base, larg * 0.46); osso(oe, od, larg * 0.2);
+  const nariz = g(0); if (nariz) osso(nariz, [nariz[0], nariz[1] - larg * 0.12], larg * 0.36);
+  for (const [a, b] of [[11, 13], [13, 15], [12, 14], [14, 16]]) osso(g(a), g(b), larg * 0.17);
+  for (const [a, b] of [[23, 25], [25, 27], [24, 26], [26, 28]]) osso(g(a), g(b), larg * 0.22);
+  return v;
+}
+// Fundo: as leituras de verdade do Wi-Fi, a mais nova embaixo. O corpo adivinhado levanta as linhas.
+const LINHAS = 62, COLUNAS = 150;
+let historico = [], mediaLinha = null, proximaLinha = 0;
+function guardarLinha(t) {
+  if (t < proximaLinha) return; proximaLinha = t + 0.1;
+  const nome = Object.keys(app.vivo).sort()[0], f = nome && app.vivo[nome], u = f && f.filter((p) => p.t > t - 0.15);
+  if (!u || !u.length) return;
+  const l = new Float32Array(52);
+  for (let k = 0; k < 52; k++) { const s = k < 26 ? 38 + k : k - 25; for (const p of u) l[k] += p.a[s] / u.length; }
+  if (!mediaLinha) mediaLinha = Float32Array.from(l);
+  for (let k = 0; k < 52; k++) mediaLinha[k] += 0.02 * (l[k] - mediaLinha[k]);
+  historico.push(l.map((x, k) => x - mediaLinha[k])); if (historico.length > LINHAS) historico.shift();
+}
+function desenharWifi(t) {
+  const { c, w, h } = preparar($('tela-wifi')); c.fillStyle = '#000'; c.fillRect(0, 0, w, h); guardarLinha(t);
+  const k = encaixe(w, h), f = app.fantasma && app.fantasma.vivo ? app.fantasma : null, forca = f ? 0.2 + 0.8 * f.reconhece : 0;
+  const v = f ? volumes(f.pontos, k) : [], alt = h * 0.036, passo = w / COLUNAS, topo = h * 0.1, util = h * 0.86;
+  const y = new Float32Array(COLUNAS + 1), corpo = new Float32Array(COLUNAS + 1);
+  for (let i = 0; i < LINHAS; i++) {
+    const base = topo + util * i / (LINHAS - 1), leitura = historico[historico.length - LINHAS + i];
+    for (let x = 0; x <= COLUNAS; x++) {
+      const px = x * passo; let a = 0;
+      for (const [x1, y1, x2, y2, r] of v) {
+        const dx = x2 - x1, dy = y2 - y1, u = Math.max(0, Math.min(1, ((px - x1) * dx + (base - y1) * dy) / (dx * dx + dy * dy + 1e-6)));
+        const d2 = ((px - x1 - u * dx) ** 2 + (base - y1 - u * dy) ** 2) / (r * r); if (d2 < 1) a = Math.max(a, Math.sqrt(1 - d2) * Math.min(1, 0.55 + r / (h * 0.16)));
+      }
+      let s = 0;
+      if (leitura) { const q = x / COLUNAS * 51, j = Math.floor(q), z = q - j; s = leitura[j] * (1 - z) + (leitura[Math.min(51, j + 1)] || 0) * z; }
+      corpo[x] = a; y[x] = base - a * alt * forca - Math.max(-1, Math.min(1, s * 3)) * h * 0.006;
+    }
+    c.beginPath(); c.moveTo(0, y[0]); for (let x = 1; x <= COLUNAS; x++) c.lineTo(x * passo, y[x]);
+    c.lineTo(w, y[COLUNAS] + alt * 1.5); c.lineTo(0, y[0] + alt * 1.5); c.fillStyle = '#000'; c.fill();
+    c.beginPath(); c.moveTo(0, y[0]); for (let x = 1; x <= COLUNAS; x++) c.lineTo(x * passo, y[x]); c.strokeStyle = 'rgba(244,242,237,.26)'; c.lineWidth = 1; c.stroke();
+    if (forca) {
+      c.beginPath(); let dentro = false;
+      for (let x = 0; x <= COLUNAS; x++) { if (corpo[x] > 0) { if (!dentro) c.moveTo(x * passo, y[x]); else c.lineTo(x * passo, y[x]); dentro = true; } else dentro = false; }
+      c.strokeStyle = `rgba(255,255,255,${forca})`; c.lineWidth = Math.max(1.4, h * 0.0024); c.stroke();
+    }
+  }
+  if (f) ossos(c, f.pontos, k, 0.85 * forca);
+  $('recado-wifi').textContent = app.resultado ? (!f ? 'Sem sinal suficiente agora.' : f.reconhece < 0.4 ? 'Sinal desconhecido: não vi nada parecido no treino.' : app.soWifi ? (app.simulado ? 'Simulação: a câmera continua ligada por baixo.' : 'Câmera desligada. Só o Wi-Fi.') : '')
+    : Object.keys(app.vivo).length ? 'Este é o sinal de agora. Ainda não aprendi a ver um corpo nele.' : '';
+}
+function quadro() {
+  const t = agora();
+  if (!app.soWifi) desenharCamera();
+  desenharWifi(t);
+  $('recado-camera').textContent = app.camera && !app.pose ? 'Não estou vendo ninguém.' : '';
+  requestAnimationFrame(quadro);
+}
+setInterval(() => {
+  const n = Object.keys(app.vivo).length;
+  $('estado').textContent = n ? `${n} ${n === 1 ? 'caminho' : 'caminhos'} · ${Math.round(leiturasPorS())} leituras/s · ${app.gravacoes.length} ${app.gravacoes.length === 1 ? 'gravação' : 'gravações'}` : '';
+}, 500);
+window.__app = app;
+desenharBotoes(); requestAnimationFrame(quadro);
+</script>
+</body>
+</html>

@@ -355,3 +355,11 @@ Registro do que o grupo já decidiu, com a data. Quando uma decisão mudar, a an
 - **Detector:** janela de 1 s para 2 s e mínimo de 10 para 6 pacotes, na tela e no Python. Com dados sintéticos, detecta o movimento e não dá alarme falso de 50 até 10 pacotes por segundo; a resposta fica uns 0,5 s mais lenta.
 - **USB:** buffer de 16 KB para 1 MB, para a página não perder linhas quando demora para ler.
 - **Diagnóstico e passos na feira:** em `docs/erros-provaveis.md` ("Na feira: poucos pacotes por segundo").
+
+## 22/12/2026: a direção depois das feiras e a tela do esqueleto ao vivo
+
+- **Direção (Augusto):** algo mais pessoal, ao vivo e visual. O alvo é o esqueleto só com Wi-Fi, através da parede; o "além" é o fantasma na sala escaneada em 3D. Detalhes e ideias descartadas em `docs/proximos-passos.md`, item 3d.
+- **Por que uma tela nova:** o laboratório de outubro (branch `codex/csi-pose-experimental`) dependia de sincronizar depois um vídeo do celular com o CSI. Com a webcam e a placa lidas pela mesma página, o relógio é um só. A ideia de medir em gravação separada e comparar com a pose média veio de lá.
+- **Por que regressão de kernel e não rede neural:** com poucos minutos de gravação, treina em segundos no próprio navegador e diz quando o sinal não parece com nada que já viu.
+- **Honestidade embutida:** nota em gravação fora do treino, 0% igual ao chute, controle com o sinal fora de hora, selo de SIMULAÇÃO.
+- **O que foi verificado:** leitura das 8 coletas reais de 15/10 sem perder linha; o fluxo inteiro no navegador com placa e corpo de mentira (aprende quando o sinal é do corpo, diz que não aprendeu quando não é); o MediaPipe de verdade com uma foto em movimento. **Não verificado:** placas reais com uma pessoa.

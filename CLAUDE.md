@@ -6,6 +6,7 @@ Projeto de iniciação científica de **Augusto Donateli Simões e Daniel Elias 
 
 - **Feiras:** 1º lugar na feira de ciências da escola (JACITEC, out/2026) e apresentado na **Fecinc 2026** (2 a 4/12, Ifes Vila Velha), com muito boa recepção.
 - **Agora:** o orientador quer inscrever o projeto como **projeto de extensão do campus** (projeto oficial, possível bolsa e certificado).
+- **Direção desde 22/12/2026:** além da extensão, o Augusto quer algo ao vivo e visual: o **esqueleto só com Wi-Fi, através da parede** (`ferramentas/esqueleto/`, pronto mas ainda sem teste com as placas) e, depois, o fantasma na sala escaneada em 3D. Veja o item 3d dos próximos passos.
 - **O que vem depois:** está em [`docs/proximos-passos.md`](docs/proximos-passos.md): placa de 5 GHz (ESP32-C5), detecção através de parede com visualização 2D, sessões de coleta para a taxa de acerto e um artigo.
 
 ## Ao começar
@@ -30,4 +31,5 @@ Projeto de iniciação científica de **Augusto Donateli Simões e Daniel Elias 
 
 - Testes (sem placa): `python -m unittest discover -s ferramentas/testes`
 - Firmware: ESP-IDF v5.5.5, `idf.py set-target esp32 && idf.py build` em `firmware/transmissor` e `firmware/receptor`; os `.bin` prontos ficam em `firmware/binarios/` (gravar pelo Chrome em https://espressif.github.io/esptool-js/, endereço `0x0`).
+- Esqueleto ao vivo: editar `ferramentas/esqueleto/modelo.html`, `aprender.js` ou `simular.js` e rodar `python ferramentas/esqueleto/montar.py`.
 - Banner: `docs/banner-fecinc/` (veja o README da pasta). Animação do tablet: `docs/tablet/`.
