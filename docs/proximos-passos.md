@@ -40,7 +40,17 @@ São duas ideias diferentes de "2D". Vale escolher com o orientador por qual com
 - **Montagem preferida:** as placas conversando entre si, cada uma falando e escutando em turnos. Com N placas há N×(N−1)/2 caminhos (4 placas: 6; 6 placas: 15), bem mais que com um roteador no meio (N caminhos).
 - **Roteador (opcional):** o grupo tem um roteador de fibra da Vivo (MitraStar GPT-2741GNAC-N2, dual band 2,4/5 GHz). Serve como transmissor para várias placas ao mesmo tempo (cada placa manda ping e mede a resposta, como no exemplo `csi_recv_router` da Espressif) e mostra que funciona com o Wi-Fi de uma casa comum. Usar sem a fibra ligada, com o "Smart Wi-Fi" desligado, canal fixo em 5 GHz (36 a 48) e 20 MHz. Medir CSI no próprio roteador não dá (sistema travado pela operadora).
 
-### 3d. Decisões de 22/12/2026 (a direção de agora)
+### 3e. Correção de rumo, ainda em 22/12/2026 (vale esta; o item 3d ficou como registro)
+
+O Augusto está **escolhendo a ideia**, sem pressa: conversar e avaliar o possível antes de construir ou pedir testes.
+
+- **A cena que ele quer:** a do vídeo do MIT (a pessoa vai para trás da parede e o esqueleto continua), dentro do **quarto dele escaneado em 3D com o iPhone**, que dá para girar na tela, com a parede transparente.
+- **Prioridade (escolha dele): a pessoa andando no lugar certo**, e não os braços exatos. Braços medidos atrás da parede ficam para uma fase 2, incerta com ESP32.
+- **Como seria:** câmera vendo, esqueleto da câmera; atrás da parede, o Wi-Fi assume e o boneco muda de cor. Atrás da parede, só a posição seria medida; o movimento das pernas seria animação, e isso precisa ser dito a quem assiste.
+- **Ele não gostou** do corpo desenhado com as linhas do Wi-Fi (tela `ferramentas/esqueleto/`). Não pedir para testar. O que dela pode servir: ler câmera e placa no mesmo relógio.
+- **Limites a lembrar:** uma pessoa por vez; quem fica parado some; mudar móveis pede ensinar de novo; precisa de umas 5 placas. Não comprar nada ainda.
+
+### 3d. Decisões de 22/12/2026
 
 Passadas as feiras, o Augusto quer levar o projeto para um lado mais pessoal: algo **ao vivo e visual**, que reage na hora.
 
