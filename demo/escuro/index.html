@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>No escuro</title>
+<meta name="claude:search" content="Uma casa escaneada em 3D, feita de pontinhos de luz sobre fundo preto. Uma pessoa simulada anda por ela e acende o que está em volta; quando para, some no escuro. Dá para girar, ver de cima ou por dentro, passar um laser, voltar no tempo e abrir um scan de iPhone com LiDAR (Stray Scanner ou PLY). Lembra o jogo Scanner Sombre.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050607">
+<link rel="stylesheet" href="../fontes.css">
+<link rel="stylesheet" href="tela.css">
+</head>
+<body>
+<canvas id="cena" tabindex="0" aria-label="Casa em 3D feita de pontos. Arraste para girar. Toque no chão para a pessoa ir até lá."></canvas>
+
+<header>
+  <h1>No escuro</h1>
+  <p id="selo">Simulação: a casa e a pessoa são inventadas.</p>
+</header>
+
+<div id="fala">
+  <p id="estado" aria-live="polite"></p>
+  <p id="dica">Toque no chão e a pessoa vai até lá.</p>
+</div>
+
+<div id="painel">
+  <div id="faixa">
+    <canvas id="tempo" role="slider" tabindex="0" aria-label="Voltar no tempo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"></canvas>
+    <span id="hora">Agora</span>
+    <button id="vivo" hidden>Voltar para agora</button>
+  </div>
+  <div id="botoes">
+    <div class="trio" role="group" aria-label="De onde olhar">
+      <button data-vista="casa" aria-pressed="true">Casa</button><button data-vista="cima" aria-pressed="false">De cima</button><button data-vista="dentro" aria-pressed="false">Por dentro</button>
+    </div>
+    <button id="laser" aria-pressed="false">Laser</button>
+    <button id="congela" aria-pressed="false">Congelar</button>
+    <button id="ajustar" aria-expanded="false" aria-controls="ajustes">Ajustes</button>
+    <button id="meu">Abrir meu scan</button>
+  </div>
+</div>
+
+<section id="ajustes" hidden aria-label="Ajustes">
+  <button class="fecha" data-fecha="ajustes">Fechar</button>
+  <h2>Ajustes</h2>
+  <label for="amb">Luz do lugar parado <output id="ambV"></output></label>
+  <input id="amb" type="range" min="0" max="100" value="38">
+  <label for="ponto">Tamanho dos pontos <output id="pontoV"></output></label>
+  <input id="ponto" type="range" min="50" max="200" value="100">
+  <label for="erro">Erro do Wi-Fi <output id="erroV"></output></label>
+  <input id="erro" type="range" min="0" max="150" step="5" value="45">
+  <p>Com 6 placas, a simulação errou 0,45 m. Nada disso foi medido ainda.</p>
+  <label class="chave"><input id="real" type="checkbox"> Mostrar onde a pessoa está de verdade</label>
+  <label class="chave"><input id="rastro" type="checkbox" checked> Rastro no chão</label>
+  <label class="chave"><input id="placas" type="checkbox"> Mostrar as 6 placas e os 15 fios</label>
+  <div class="linha"><button id="denovo">Escanear de novo</button><button id="deitar" hidden>O lugar está deitado</button><button id="exemplo" hidden>Voltar à casa de exemplo</button><button id="esquecer" hidden>Apagar meu scan daqui</button></div>
+</section>
+
+<section id="scan" hidden role="dialog" aria-modal="true" aria-labelledby="scanT">
+  <div>
+    <button class="fecha" data-fecha="scan">Fechar</button>
+    <h2 id="scanT">Colocar o seu quarto aqui</h2>
+    <ol>
+      <li>No iPhone, instale o <a href="https://apps.apple.com/us/app/stray-scanner/id1557051662" target="_blank" rel="noopener">Stray Scanner</a>, que é gratuito. Precisa ser um iPhone com LiDAR.</li>
+      <li>Grave de 1 a 2 minutos andando devagar pelo quarto. Aponte para as paredes, o chão e atrás dos móveis. Deixe a luz acesa.</li>
+      <li>Abra a gravação no aplicativo, toque em Share e salve em Arquivos.</li>
+      <li>Volte aqui e escolha esse arquivo.</li>
+    </ol>
+    <p>O scan é lido aqui no aparelho. Ele não é enviado para lugar nenhum.</p>
+    <div class="linha"><label class="botao" for="arq">Escolher o arquivo</label><input id="arq" type="file"><label class="botao fraco" for="pasta" id="pastaL">Escolher uma pasta</label><input id="pasta" type="file" webkitdirectory multiple></div>
+    <p id="scanMsg" role="status"></p>
+    <progress id="scanP" max="1" value="0" hidden></progress>
+  </div>
+</section>
+
+<p id="carga" role="status">Escaneando a casa de exemplo</p>
+
+<script src="casa.js"></script>
+<script src="nuvem.js"></script>
+<script src="iphone.js"></script>
+<script src="pessoa.js"></script>
+<script src="luz.js"></script>
+<script src="desenho.js"></script>
+<script src="tela.js"></script>
+</body>
+</html>

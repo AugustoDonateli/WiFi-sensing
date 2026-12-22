@@ -363,3 +363,13 @@ Registro do que o grupo já decidiu, com a data. Quando uma decisão mudar, a an
 - **Por que regressão de kernel e não rede neural:** com poucos minutos de gravação, treina em segundos no próprio navegador e diz quando o sinal não parece com nada que já viu.
 - **Honestidade embutida:** nota em gravação fora do treino, 0% igual ao chute, controle com o sinal fora de hora, selo de SIMULAÇÃO.
 - **O que foi verificado:** leitura das 8 coletas reais de 15/10 sem perder linha; o fluxo inteiro no navegador com placa e corpo de mentira (aprende quando o sinal é do corpo, diz que não aprendeu quando não é); o MediaPipe de verdade com uma foto em movimento. **Não verificado:** placas reais com uma pessoa.
+
+## 22/12/2026 (depois): etapa 1 do "No escuro" e quantas placas
+
+- **6 placas em vez de 5:** a primeira resposta (5) veio de uma simulação menor. Com 48 casos por quantidade, 6 errou 0,45 m contra 0,55 m e aguentou melhor perder uma placa. De 7 em diante quase não melhora. É simulação; a resposta de verdade vem na etapa 3.
+- **Modelo:** continuar no ESP32 comum, a menos que as placas do campus sejam ESP32-C5 em número suficiente. Motivo: é o único já testado por nós atrás da parede.
+- **A tela começa fraca, não preta** (pedido do Augusto). No escuro, os cantos e as bordas dos móveis ficam um pouco mais claros que as paredes, para dar para reconhecer o lugar.
+- **Sem biblioteca de 3D:** WebGL2 direto, para abrir com dois cliques e sem internet.
+- **O aviso de simulação fica sempre na tela.** Com um scan carregado, ele muda para "O lugar é o seu scan. A pessoa ainda é inventada."
+- **O scan não sai do aparelho:** é lido e guardado no navegador, com botão para apagar.
+- **Não verificado:** scan de iPhone de verdade, Safari e velocidade num celular real.

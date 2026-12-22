@@ -20,6 +20,7 @@ Versão no claude.ai (só simulação e gravação, sem USB): https://claude.ai/
 - `marca.js`: a marca em estrela de cada travessia, os textos do resultado e o registro.
 - `apresentador.html`: a janela do apresentador (fica no notebook).
 - `fontes.css`: as fontes embutidas, para a tela ficar igual sem internet.
+- `escuro/`: a página "No escuro", do esconde-esconde (projeto separado desta tela). Tem o README dela.
 
 ## Ideia do visual
 

@@ -48,13 +48,14 @@ São duas ideias diferentes de "2D". Vale escolher com o orientador por qual com
 - **Prioridade (escolha dele): a pessoa andando no lugar certo**, e não os braços exatos. Braços medidos atrás da parede ficam para uma fase 2, incerta com ESP32.
 - **Como seria:** câmera vendo, esqueleto da câmera; atrás da parede, o Wi-Fi assume e o boneco muda de cor. Atrás da parede, só a posição seria medida; o movimento das pernas seria animação, e isso precisa ser dito a quem assiste.
 - **Ele não gostou** do corpo desenhado com as linhas do Wi-Fi (tela `ferramentas/esqueleto/`). Não pedir para testar. O que dela pode servir: ler câmera e placa no mesmo relógio.
-- **Limites a lembrar:** uma pessoa por vez; quem fica parado some; mudar móveis pede ensinar de novo; precisa de umas 5 placas. Não comprar nada ainda.
+- **Limites a lembrar:** uma pessoa por vez; quem fica parado some; mudar móveis pede ensinar de novo; precisa de 6 placas (5 no mínimo; a conta e o modelo estão no plano). Não comprar nada ainda.
+- **Etapa 1 pronta para ele ver:** `demo/escuro/`. Falta ele escanear o quarto com o Stray Scanner, abrir na página e dizer o que mudar.
 
 **Como a ideia se formou (conversa de 22/12):**
 
 - **Preferida dele: o esconde-esconde.** Também gostou de voltar no tempo e de apontar o iPhone para a parede (este por último).
 - **Visual:** tudo preto e o lugar feito de pontinhos, como no jogo *Scanner Sombre* (inspiração, não cópia). Proposta: quem se mexe acende os pontos em volta; quem para, apaga. Assim o limite do sistema (só percebe movimento) vira a regra do jogo.
-- **Requisito novo, dele: dar para mostrar a um professor e concorrer em edital.** Então não pode depender da casa dele. Proposta: um kit de 5 placas que se monta em qualquer sala, o lugar escaneado na hora com o iPhone, e uma gravação real aberta por link para quem não pode ver ao vivo.
+- **Requisito novo, dele: dar para mostrar a um professor e concorrer em edital.** Então não pode depender da casa dele. Proposta: um kit de 6 placas que se monta em qualquer sala, o lugar escaneado na hora com o iPhone, e uma gravação real aberta por link para quem não pode ver ao vivo.
 - **Ensinar o lugar é preciso:** na simulação, sem ensinar erra mais que o chute. A saída é o próprio scan ensinar (ver o plano). O Ghostline (6 ESP32-S3, sem treino) acertou com até 2 m em cerca de metade das vezes, pelo resumo. Serve também como pergunta de pesquisa para o edital.
 
 ### 3d. Decisões de 22/12/2026

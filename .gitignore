@@ -1,2 +1,6 @@
 __pycache__/
 *.pyc
+# scans de casas de verdade nao vao para o GitHub
+*.ply
+odometry.csv
+/scans/
