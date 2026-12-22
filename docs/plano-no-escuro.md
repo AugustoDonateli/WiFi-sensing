@@ -30,7 +30,7 @@ Cada etapa tem uma prova. Só passa para a próxima se passar na prova.
 - **Claude:** a tela que mostra os pontos, gira e aproxima, com um boneco **de mentira** andando, marcado como simulação. O escuro vem com um botão de intensidade, começando com o quarto fraquinho em vez de tudo preto.
 - **Descobrir junto:** se o aplicativo salva o caminho do iPhone com a hora. O código do Stray Scanner mostra que sim; falta abrir um arquivo de verdade.
 - **Prova:** o Augusto olha e diz "é isso".
-- **Situação em 22/12/2026:** a tela está pronta em `demo/escuro/`, com casa e pessoa inventadas, e já abre o scan do Stray Scanner. Só foi testada com uma gravação fabricada. **Falta:** o scan do quarto dele e a opinião dele.
+- **Situação em 22/12/2026:** a tela está pronta em `demo/escuro/`, com casa e pessoa inventadas, e já abre o scan do Stray Scanner. Só foi testada com uma gravação fabricada. O Augusto viu e aprovou o visual. **Falta:** o scan do quarto dele. O passo a passo está na própria página, em "Abrir meu scan" (gravar em 5 fps).
 
 ### 2. As placas conversando em grupo (R$ 0 e depois mais 3 ou 4 placas)
 - **Claude:** firmware novo em que toda placa fala e escuta, em rodízio, com qualquer número de 3 a 8 placas. Com 5 são 10 fios; com 6, 15. Cada placa manda junto o que ouviu das outras, então só uma precisa de cabo no notebook. Pela conta, isso ocupa uns 4% do ar.
@@ -90,7 +90,20 @@ Usar todas iguais: cada modelo entrega o CSI de um jeito.
 
 ### Compras
 
-Um kit de 3 placas comuns foi visto por cerca de R$ 136; conferir o preço na hora. Carregadores e cabos: usar os de celular. Power bank só na etapa 6, testando antes, porque alguns desligam sozinhos com aparelho que gasta pouco.
+Preços vistos em 22/12/2026, que mudam todo dia. Já temos 2 placas.
+
+| O que comprar | Fica com | Quanto |
+|---|---|---|
+| **3 ESP32 comuns** | 5 placas | R$ 120 a R$ 160 |
+| **4 ESP32 comuns** | 6 placas | R$ 160 a R$ 215 |
+| 6 ESP32-C6 (as 2 atuais ficam de fora) | 6 placas | a partir de R$ 384 + frete |
+| 6 ESP32-C5 (as 2 atuais ficam de fora) | 6 placas | uns R$ 2.045 + frete |
+
+- **Comum:** R$ 39,90 a R$ 53,70 cada, com frete grátis, no Mercado Livre; R$ 49,90 + frete na [Marino Store](https://www.marinostore.com/wireless-iot/esp-wroom-32). O kit de 3 que tínhamos achado estava indisponível.
+- **C6 Super Mini:** R$ 63,93. **C5 oficial:** R$ 340,77. Os dois na [Usina Info](https://www.usinainfo.com.br/esp32/esp32-c5-devkitc-1-n8r4-com-wifi-dual-band-5-ghz-bluetooh-zigbee-e-thread-com-usb-c-9244.html). No AliExpress o C5 aparece bem mais barato, mas com imposto e semanas de espera.
+- **Ordem:** comprar 3 primeiro, e só depois que o firmware novo funcionar nas 2 atuais. A sexta fica para quando a etapa 3 passar.
+
+Carregadores e cabos: usar os de celular. Power bank só na etapa 6, testando antes, porque alguns desligam sozinhos com aparelho que gasta pouco.
 
 ## Regras
 

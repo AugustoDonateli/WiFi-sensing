@@ -14,7 +14,7 @@ Abra o `index.html` com dois cliques. Funciona sem internet, no computador e no 
 - **Laser:** arrastar acende os pontos por um tempo.
 - **Voltar no tempo:** arrastar a faixa de baixo.
 - **Ajustes:** luz do lugar parado (de tudo preto a bem claro), tamanho dos pontos, erro do Wi-Fi, rastro e as 6 placas com os 15 fios.
-- **Abrir meu scan:** `.zip` ou pasta do Stray Scanner, ou um `.ply`. O arquivo é lido no próprio aparelho e não é enviado.
+- **Abrir meu scan:** `.zip` ou pasta do Stray Scanner, ou um `.ply`. O arquivo é lido no próprio aparelho e não é enviado. O passo a passo para gravar está ali mesmo.
 
 ## Arquivos
 

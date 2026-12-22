@@ -29,8 +29,9 @@ h1 { font: 400 27px/1 'Instrument Serif', Georgia, serif; margin: 0; white-space
 input[type=range] { width: 100%; height: 32px; margin: 0; accent-color: var(--luz); } input[type=checkbox] { width: 20px; height: 20px; flex: none; margin: 0; accent-color: var(--luz); }
 .fecha { float: right; min-height: 44px; margin: -6px -8px 0 8px; border-color: transparent; background: none; color: var(--fraca); }
 .linha { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-#scan { position: fixed; inset: 0; background: rgba(5, 6, 7, .82); display: grid; place-items: center; padding: 16px; overflow: auto; } #scan > div { width: min(560px, 100%); background: #101113; border: 1px solid var(--linha); border-radius: 16px; padding: 22px 24px 24px; }
-h2 { font: 400 34px/1.05 'Instrument Serif', Georgia, serif; margin: 0 0 14px; } ol { margin: 0; padding-left: 22px; display: grid; gap: 9px; font-size: 16px; } #scan p { color: var(--fraca); margin: 14px 0 0; } #scan #scanMsg { color: var(--tinta); } a { color: var(--luz); text-underline-offset: 3px; }
+#scan { position: fixed; inset: 0; background: rgba(5, 6, 7, .82); display: flex; padding: 16px; overflow: auto; overscroll-behavior: contain; } #scan > div { margin: auto; width: min(560px, 100%); background: #101113; border: 1px solid var(--linha); border-radius: 16px; padding: 22px 24px 24px; }
+h2 { font: 400 34px/1.05 'Instrument Serif', Georgia, serif; margin: 0 0 14px; } h3 { font: 400 23px/1.2 'Instrument Serif', Georgia, serif; margin: 26px 0 10px; } ol, #scan ul { margin: 0; padding-left: 22px; display: grid; gap: 9px; font-size: 16px; } #scan p { color: var(--fraca); margin: 14px 0 0; } #scan #scanMsg { color: var(--tinta); } a { color: var(--luz); text-underline-offset: 3px; }
+#scan #scanMsg:empty { display: none; }
 #scan .botao { background: var(--tinta); color: #0b0c0d; } #scan .botao.fraco { background: none; color: var(--tinta); } #arq, #pasta { position: absolute; width: 1px; height: 1px; opacity: 0; } progress { width: 100%; height: 6px; margin-top: 12px; accent-color: var(--luz); }
 #carga { position: fixed; inset: 0; margin: 0; display: grid; place-items: center; text-align: center; padding: 24px; color: var(--fraca); background: var(--fundo); transition: opacity .6s; } #carga.foi { opacity: 0; pointer-events: none; }
 [hidden] { display: none !important; }

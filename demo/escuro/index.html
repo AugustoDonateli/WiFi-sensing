@@ -59,16 +59,49 @@
   <div>
     <button class="fecha" data-fecha="scan">Fechar</button>
     <h2 id="scanT">Colocar o seu quarto aqui</h2>
-    <ol>
-      <li>No iPhone, instale o <a href="https://apps.apple.com/us/app/stray-scanner/id1557051662" target="_blank" rel="noopener">Stray Scanner</a>, que é gratuito. Precisa ser um iPhone com LiDAR.</li>
-      <li>Grave de 1 a 2 minutos andando devagar pelo quarto. Aponte para as paredes, o chão e atrás dos móveis. Deixe a luz acesa.</li>
-      <li>Abra a gravação no aplicativo, toque em Share e salve em Arquivos.</li>
-      <li>Volte aqui e escolha esse arquivo.</li>
-    </ol>
-    <p>O scan é lido aqui no aparelho. Ele não é enviado para lugar nenhum.</p>
+    <p>Já tem a gravação? Escolha o arquivo <b>.zip</b>. Se é a primeira vez, siga os passos abaixo.</p>
     <div class="linha"><label class="botao" for="arq">Escolher o arquivo</label><input id="arq" type="file"><label class="botao fraco" for="pasta" id="pastaL">Escolher uma pasta</label><input id="pasta" type="file" webkitdirectory multiple></div>
     <p id="scanMsg" role="status"></p>
     <progress id="scanP" max="1" value="0" hidden></progress>
+    <p>O scan é lido aqui no aparelho. Ele não é enviado para lugar nenhum.</p>
+
+    <h3>1. Preparar o quarto</h3>
+    <ol>
+      <li>Confira se o iPhone é um <b>Pro ou Pro Max</b>, do 12 em diante. Eles têm o LiDAR, um sensor que mede distância: é a bolinha preta junto das câmeras de trás.</li>
+      <li>Instale o <a href="https://apps.apple.com/us/app/stray-scanner/id1557051662" target="_blank" rel="noopener">Stray Scanner</a>. É gratuito.</li>
+      <li>Acenda a luz e tire do quarto quem estiver nele, inclusive bicho. Quem se mexe vira uma mancha de pontos.</li>
+      <li>Se tiver um espelho grande, cubra com um lençol. O sensor acha que existe outro quarto lá dentro.</li>
+    </ol>
+    <h3>2. Gravar</h3>
+    <ol>
+      <li>Abra o aplicativo e toque em <b>Record new session</b>. Se ele pedir a câmera, permita.</li>
+      <li>Toque no botão <b>60 fps</b> três vezes, até aparecer <b>5 fps</b>. O arquivo fica bem menor, e isso basta para cá.</li>
+      <li>Fique na porta, com o celular na altura do peito, e toque no botão redondo para começar.</li>
+      <li>Sem sair do lugar, gire devagar até completar uma volta.</li>
+      <li>Agora ande devagar pelo quarto todo, a 1 ou 2 metros das coisas. Mostre as paredes de cima a baixo, o chão inteiro, cada móvel, e o que dá para ver atrás e embaixo deles.</li>
+      <li>Volte para a porta e toque no botão redondo de novo. O total deve dar de 1 a 2 minutos.</li>
+    </ol>
+    <p>O mais importante é ir devagar. Se o celular mexe rápido, as paredes saem tortas ou repetidas.</p>
+    <h3>3. Salvar o arquivo</h3>
+    <ol>
+      <li>Na lista <b>Recordings</b>, toque na gravação de cima, que é a mais nova.</li>
+      <li>Embaixo do vídeo, toque em <b>Share</b> e espere o "Preparing..." terminar.</li>
+      <li>Toque em <b>Salvar em Arquivos</b>, escolha <b>No Meu iPhone</b> e toque em <b>Salvar</b>.</li>
+    </ol>
+    <h3>4. Abrir aqui</h3>
+    <ol>
+      <li>Volte a esta página e toque em <b>Escolher o arquivo</b>, lá em cima.</li>
+      <li>Escolha <b>Escolher Arquivos</b> e pegue o .zip que você salvou.</li>
+      <li>Espere a barra encher. O quarto aparece sozinho, e da próxima vez ele já abre direto.</li>
+    </ol>
+    <h3>Se der errado</h3>
+    <ul>
+      <li><b>O aplicativo diz "Unsupported device":</b> esse iPhone não tem LiDAR.</li>
+      <li><b>O quarto apareceu de lado:</b> abra Ajustes e toque em "O lugar está deitado".</li>
+      <li><b>Tem buraco na parede ou no chão:</b> grave de novo passando mais devagar por ali.</li>
+      <li><b>A pessoa não anda:</b> faltou mostrar o chão.</li>
+    </ul>
+    <div class="linha"><button data-fecha="scan">Fechar o passo a passo</button></div>
   </div>
 </section>
 
