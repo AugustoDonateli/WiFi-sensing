@@ -542,10 +542,12 @@ async function conectarPlaca() {
 function simular() {
   app.simulado = true; $('selo').hidden = false; app.aviso = '';
   const ale = E.sorteio(5), ecos = WaveSimular.ecosDaSala(ale); let id = 0;
-  setInterval(() => {
-    const p = app.pose; if (!p || agora() - p.t > 0.5) return;
+  let proxima = agora();
+  setInterval(() => {      // 70 leituras por segundo, mesmo se a tela engasgar
+    const p = app.pose, t = agora(); proxima = Math.max(proxima, t - 1);
+    if (!p || t - p.t > 1) { proxima = t; return; }
     const m = E.PONTOS.map((_, j) => (p.p[j * 3 + 2] > 0.5 ? [(p.p[j * 3] - app.proporcao / 2) * 2.2, p.p[j * 3 + 1] * 2.2] : null));
-    receber('simulado', { iq: WaveSimular.csi(m, [-1, 1.1, 0], [1, 0.8, 0], ecos, ale), rssi: -60, id: id++ }, agora());
+    for (; proxima <= t; proxima += 1 / 70) receber('simulado', { iq: WaveSimular.csi(m, [-1, 1.1, 0], [1, 0.8, 0], ecos, ale), rssi: -60, id: id++ }, proxima);
   }, 14);
   desenharBotoes();
 }
