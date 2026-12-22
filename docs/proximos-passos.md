@@ -42,7 +42,7 @@ São duas ideias diferentes de "2D". Vale escolher com o orientador por qual com
 
 ### 3e. Correção de rumo, ainda em 22/12/2026 (vale esta; o item 3d ficou como registro)
 
-O Augusto está **escolhendo a ideia**, sem pressa: conversar e avaliar o possível antes de construir ou pedir testes.
+**A ideia foi escolhida: o esconde-esconde no escuro. O plano completo está em [`plano-no-escuro.md`](plano-no-escuro.md).** Seguir as etapas na ordem, uma de cada vez, combinando com o Augusto antes de começar cada uma.
 
 - **A cena que ele quer:** a do vídeo do MIT (a pessoa vai para trás da parede e o esqueleto continua), dentro do **quarto dele escaneado em 3D com o iPhone**, que dá para girar na tela, com a parede transparente.
 - **Prioridade (escolha dele): a pessoa andando no lugar certo**, e não os braços exatos. Braços medidos atrás da parede ficam para uma fase 2, incerta com ESP32.
@@ -50,12 +50,12 @@ O Augusto está **escolhendo a ideia**, sem pressa: conversar e avaliar o possí
 - **Ele não gostou** do corpo desenhado com as linhas do Wi-Fi (tela `ferramentas/esqueleto/`). Não pedir para testar. O que dela pode servir: ler câmera e placa no mesmo relógio.
 - **Limites a lembrar:** uma pessoa por vez; quem fica parado some; mudar móveis pede ensinar de novo; precisa de umas 5 placas. Não comprar nada ainda.
 
-**A ideia que está se formando (conversa de 22/12, ainda não fechada):**
+**Como a ideia se formou (conversa de 22/12):**
 
 - **Preferida dele: o esconde-esconde.** Também gostou de voltar no tempo e de apontar o iPhone para a parede (este por último).
 - **Visual:** tudo preto e o lugar feito de pontinhos, como no jogo *Scanner Sombre* (inspiração, não cópia). Proposta: quem se mexe acende os pontos em volta; quem para, apaga. Assim o limite do sistema (só percebe movimento) vira a regra do jogo.
-- **Requisito novo, dele: dar para mostrar a um professor e concorrer em edital.** Então não pode depender da casa dele. Proposta: um kit de 5 placas que se monta em qualquer sala, o lugar escaneado na hora com o iPhone, só a calibração de "sala vazia" (sem ensinar o lugar), e uma gravação real aberta por link para quem não pode ver ao vivo.
-- **A dúvida que decide tudo:** quanto se erra num lugar novo sem ensinar. O Ghostline (6 ESP32-S3, sem treino) acertou com até 2 m em cerca de metade das vezes, pelo resumo. Serve também como pergunta de pesquisa para o edital.
+- **Requisito novo, dele: dar para mostrar a um professor e concorrer em edital.** Então não pode depender da casa dele. Proposta: um kit de 5 placas que se monta em qualquer sala, o lugar escaneado na hora com o iPhone, e uma gravação real aberta por link para quem não pode ver ao vivo.
+- **Ensinar o lugar é preciso:** na simulação, sem ensinar erra mais que o chute. A saída é o próprio scan ensinar (ver o plano). O Ghostline (6 ESP32-S3, sem treino) acertou com até 2 m em cerca de metade das vezes, pelo resumo. Serve também como pergunta de pesquisa para o edital.
 
 ### 3d. Decisões de 22/12/2026
 

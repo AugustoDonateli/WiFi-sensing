@@ -14,6 +14,7 @@
 | `csi_formato.py` | Lê as linhas `CSI_DATA` do firmware | nada além do Python |
 | `testes/` | Testes que rodam sem placa | nada além do Python (o resto é opcional) |
 | `esqueleto/` | Tela do esqueleto ao vivo: a câmera ensina, o Wi-Fi tenta desenhar o corpo | Chrome ou Edge, webcam, internet |
+| `simulacao-posicao/` | Simulação: dá para achar a pessoa com 5 placas? (nada medido) | numpy |
 | `laboratorio-escuta/` | Página para comparar sons do modo escuta (escolhido: Batimento) | um navegador |
 | `laboratorio-passagens/` | Página para comparar o som das trocas de tela, com as passagens de verdade | um navegador |
 

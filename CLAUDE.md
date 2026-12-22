@@ -6,7 +6,7 @@ Projeto de iniciação científica de **Augusto Donateli Simões e Daniel Elias 
 
 - **Feiras:** 1º lugar na feira de ciências da escola (JACITEC, out/2026) e apresentado na **Fecinc 2026** (2 a 4/12, Ifes Vila Velha), com muito boa recepção.
 - **Agora:** o orientador quer inscrever o projeto como **projeto de extensão do campus** (projeto oficial, possível bolsa e certificado).
-- **Direção desde 22/12/2026:** além da extensão, o Augusto quer algo ao vivo e visual: a **pessoa andando dentro do quarto dele escaneado em 3D, mesmo atrás da parede**. Ele ainda está escolhendo a ideia: converse e avalie o possível antes de construir. Veja o item 3e dos próximos passos.
+- **Direção desde 22/12/2026:** além da extensão, o Augusto quer algo ao vivo e visual: a **pessoa andando dentro do quarto dele escaneado em 3D, mesmo atrás da parede**. A ideia escolhida é o **esconde-esconde no escuro**, com plano em [`docs/plano-no-escuro.md`](docs/plano-no-escuro.md): uma etapa de cada vez, combinando antes de começar cada uma.
 - **O que vem depois:** está em [`docs/proximos-passos.md`](docs/proximos-passos.md): placa de 5 GHz (ESP32-C5), detecção através de parede com visualização 2D, sessões de coleta para a taxa de acerto e um artigo.
 
 ## Ao começar
