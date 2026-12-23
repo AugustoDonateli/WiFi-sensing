@@ -84,6 +84,9 @@ De 7 em diante quase não melhora. Em 5 GHz, a simulação não ficou melhor: co
 **Qual modelo, nesta ordem:**
 
 1. **As placas de 5 GHz do campus, se forem ESP32-C5 e houver 5.** A Espressif põe o C5 em primeiro lugar para CSI ([lista](https://docs.espressif.com/projects/esp-techpedia/en/latest/esp-friends/solution-introduction/esp-csi/esp-csi-solution.html), sem dizer como mediu), e sairia de graça. Falta uma foto delas para saber o modelo.
+   - **O que o C5 tem a mais:** fala em 2,4 e em 5 GHz (uma faixa de cada vez) e, no Wi-Fi 6, entrega 245 pontos por medida em 20 MHz; o nosso programa usa 52 do ESP32 comum. O ganho mais provável para nós é fugir do ar cheio de uma feira. A 5 GHz a parede de tijolo costuma segurar mais o sinal.
+   - **Para usar:** adaptar o programa (outro formato de CSI) e ter as 5 iguais. O ESP32 comum não ouve 5 GHz, então não dá para misturar nessa faixa.
+   - **Se forem BW16 (chip Realtek RTL8720DN), não servem:** também são de 5 GHz, mas a Realtek respondeu em 12/2024 que não oferece o CSI nelas ([fórum](https://forum.amebaiot.com/t/wifi-channel-state-information/3588)).
 2. **Senão, ESP32 comum, igual às 2 que já temos.** Está em último na lista da Espressif, mas é o único que nós já testamos: nas gravações de 15/10, percebeu movimento atrás da parede. Comprar 3 (fica com 5).
 3. **Se a etapa 4 não passar:** ESP32-C6, ou WROOM-32U com antena de fora. A Espressif diz que a antena externa é melhor que a desenhada na placa ([guia](https://documentation.espressif.com/esp-csi/master/README.md)).
 
