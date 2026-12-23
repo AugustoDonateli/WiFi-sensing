@@ -123,3 +123,37 @@ Comandos que a B aceita pela USB (uma linha cada): `canal N`, `varrer`, `estado`
 - Se o unicast com repetição realmente recupera pacotes na feira (depende de quantas perdas são colisão e quantas são sinal fraco).
 - Se o ESP32 entrega o ponteiro do corpo do pacote fora do modo promíscuo. Se não entregar, o firmware tenta pelo cabeçalho; se nem assim, a contagem de perdidos fica em zero (a detecção funciona igual).
 - A ocupação da varredura é uma estimativa: só conta pacotes Wi-Fi que a B consegue ler. Bluetooth, micro-ondas e outros ruídos não entram na conta.
+
+---
+
+# Placas em grupo (versão 3)
+
+O programa do [esconde-esconde no escuro](../docs/plano-no-escuro.md), em `firmware/grupo`. É separado do v2: a tela da feira (`demo/index.html`) **não** funciona com ele. Para voltar à feira, grave de novo os arquivos A e B.
+
+**Estado:** compila com o ESP-IDF v5.5.5 para o ESP32. As regras do rodízio foram testadas no computador, com placas de mentira. **Ainda não rodou em placas de verdade.**
+
+**Gravar e testar, passo a passo: [docs/tutorial-grupo.md](../docs/tutorial-grupo.md).** O mesmo arquivo, `binarios/wavesense-grupo-esp32.bin`, vai em todas.
+
+## Como funciona
+
+- Toda placa fala e escuta. A que está no notebook marca o compasso: 20 rodadas por segundo, e cada uma fala na sua vez.
+- Quem escuta mede o caminho do pacote (CSI). No próprio pacote, a placa manda o que mediu das outras. Assim só uma precisa de cabo.
+- Cada placa ganha um número e guarda na memória. Gravar o programa de novo apaga esse número.
+- Se a placa do cabo some, as outras seguem no compasso por 2 s, se calam e, depois de 6 s, procuram em todos os canais.
+- **LED azul:** aceso = está no grupo. Piscando devagar = procurando. Piscando muito rápido = a tela mandou piscar.
+
+## Medido na simulação (nada disso é medida de rádio)
+
+| Placas | Fios | Ar ocupado | Pior fio, sem perda |
+|---|---|---|---|
+| 2 | 1 | 0,7% | 20 por segundo |
+| 5 | 10 | 3,2% | 20 por segundo |
+| 8 | 28 | 5,3% | 20 por segundo |
+
+## Para quem for mexer no código
+
+- `comum/ws_grupo.c` tem todas as regras e não usa nada do ESP-IDF. `grupo/main/main.c` liga essas regras ao rádio, à USB, à memória e ao LED.
+- Testes: `python -m unittest ferramentas.testes.test_grupo` (precisa de gcc e Node.js). O simulador é o `ferramentas/testes/grupo_simulado.c`.
+- As linhas da USB estão descritas no começo de `demo/escuro/fios.js`. Todas terminam com `*` e um CRC-8, para descartar linha estragada.
+- Comandos, um por linha: `base` (a tela repete a cada 2 s; sem isso por 8 s, a placa deixa de marcar o compasso), `canal N`, `varrer`, `piscar N`.
+- Só ESP32 comum (e S3, sem teste). O C5 e o C6 entregam o CSI em outro formato: falta adaptar `wg_csi`.

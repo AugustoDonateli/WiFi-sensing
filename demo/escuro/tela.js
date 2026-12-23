@@ -3,7 +3,7 @@
   'use strict';
   const E = window.Escuro, $ = (id) => document.getElementById(id), PI = Math.PI, lim = (x, a, b) => Math.max(a, Math.min(b, x));
   const cena = $('cena'), calmo = matchMedia('(prefers-reduced-motion: reduce)').matches, dedo = matchMedia('(pointer: coarse)').matches;
-  const aj = { amb: 38, ponto: 100, erro: 45, rastro: true, placas: false, real: false };
+  const aj = { amb: 38, ponto: 100, erro: 55, rastro: true, placas: false, real: false };
   try { Object.assign(aj, JSON.parse(localStorage.getItem('escuro') || '{}')); } catch (e) { }
   const guarda = () => { try { localStorage.setItem('escuro', JSON.stringify(aj)); } catch (e) { } };
 
@@ -61,7 +61,8 @@
   const lin = new Float32Array(4096 * 7), marc = new Float32Array(64 * 7); let nl = 0, nm = 0; const feixes = [];
   const risca = (a, b, c, fa, fb) => { if (nl > 4000) return; lin.set([a[0], a[1], a[2], c[0], c[1], c[2], fa, b[0], b[1], b[2], c[0], c[1], c[2], fb], nl * 7); nl += 2; };
   const marca = (p, c, f) => { if (nm < 60) marc.set([p[0], p[1], p[2], c[0], c[1], c[2], f], nm++ * 7); };
-  function placas() { const a = N.min, b = N.max, W = b[0] - a[0], Q = b[2] - a[2], per = 2 * (W + Q), r = []; for (let k = 0; k < 6; k++) { const s = (k + .33) * per / 6 % per; r.push(s < W ? [a[0] + s, 1.1, a[2]] : s < W + Q ? [b[0], 1.1, a[2] + s - W] : s < 2 * W + Q ? [b[0] - (s - W - Q), 1.1, b[2]] : [a[0], 1.1, b[2] - (s - 2 * W - Q)]); } return r; }
+  const NP = 5;   // quantas placas o desenho mostra
+  function placas() { const a = N.min, b = N.max, W = b[0] - a[0], Q = b[2] - a[2], per = 2 * (W + Q), r = []; for (let k = 0; k < NP; k++) { const s = (k + .33) * per / NP % per; r.push(s < W ? [a[0] + s, 1.1, a[2]] : s < W + Q ? [b[0], 1.1, a[2] + s - W] : s < 2 * W + Q ? [b[0] - (s - W - Q), 1.1, b[2]] : [a[0], 1.1, b[2] - (s - 2 * W - Q)]); } return r; }
   function dispara(cv, x, y, dt) {
     const n = Math.min(90, Math.ceil(dt * 2600)); for (let k = 0; k < n; k++) { const a = Math.random() * 2 * PI, r = Math.sqrt(Math.random()) * .17 / Math.max(.6, cv.asp ** .3), d = cv.raio(x + Math.cos(a) * r / cv.asp, y + Math.sin(a) * r), h = L.bate(cv.o, d); if (!h) continue; L.pinta(h, .30); if (k % 3 === 0) feixes.push({ p: h.p, v: 1 }); }
   }
@@ -141,7 +142,7 @@
     if (N.mapa.area) { P.passo(dt); while (P.t - ultimo >= 1 / HZ) { ultimo += 1 / HZ; anota(); } } if (olhar !== null && !puxa) { olhar += dt; if (olhar >= P.t) olhar = null; } const tv = olhar === null ? P.t : olhar, v = noTempo(tv), pulo = tv - tvAnt; pessoaV = v;
     if (pulo < 0 || pulo > .4) refaz(tv); else { L.apaga(pulo); L.apagaRastro(pulo); } tvAnt = tv; const f = N.mapa.area ? forca(v) : 0; L.acende(v.x, v.z, f); if (f > .2) L.pisa(v.x, v.z, 1);
     const cv = ultCam = camera(dt); nl = nm = 0; if (mira) dispara(cv, mira[0], mira[1], dt); const boca = [0, 1, 2].map((k) => cv.o[k] + cv.f[k] * .4 - cv.u[k] * .16 + cv.r[k] * .05); for (let i = feixes.length - 1; i >= 0; i--) { const q = feixes[i]; risca(boca, q.p, [.55, .85, 1], .0, .16 * q.v); q.v -= dt * 9; if (q.v <= 0) feixes.splice(i, 1); }
-    if (aj.placas) { if (!PL || PL.N !== N) PL = { N, p: placas() }; const q = PL.p; for (let i = 0; i < 6; i++) { marca(q[i], [.75, .9, 1], .8); for (let j = i + 1; j < 6; j++) { const a = q[i], b = q[j], e = Math.hypot(a[0] - v.x, a[2] - v.z) + Math.hypot(b[0] - v.x, b[2] - v.z) - Math.hypot(a[0] - b[0], a[2] - b[2]), t = f * Math.exp(-e / .3); risca(a, b, [.6 + .4 * t, .82, 1 - .35 * t], .05 + .5 * t, .05 + .5 * t); } } }
+    if (aj.placas) { if (!PL || PL.N !== N) PL = { N, p: placas() }; const q = PL.p; for (let i = 0; i < NP; i++) { marca(q[i], [.75, .9, 1], .8); for (let j = i + 1; j < NP; j++) { const a = q[i], b = q[j], e = Math.hypot(a[0] - v.x, a[2] - v.z) + Math.hypot(b[0] - v.x, b[2] - v.z) - Math.hypot(a[0] - b[0], a[2] - b[2]), t = f * Math.exp(-e / .3); risca(a, b, [.6 + .4 * t, .82, 1 - .35 * t], .05 + .5 * t, .05 + .5 * t); } } }
     if (aj.real && N.mapa.area) { marca([v.rx, .03, v.rz], [.6, .9, 1], 1); risca([v.rx, .03, v.rz], [v.x, .03, v.z], [.6, .9, 1], .5, .1); } if (alvoT) { marca(alvoT.p, [1, .85, .6], alvoT.v * .9); alvoT.v -= dt * .8; if (alvoT.v <= 0) alvoT = null; }
     if (frente < 1.05 && N.caminho.length > 1) { const K = N.caminho; let i = 1; while (i < K.length && K[i].t <= frente) { if (i % 2 === 0 && frente - K[i].t < .22) { const u = 1 - (frente - K[i].t) / .22; risca([K[i - 2].x, K[i - 2].y, K[i - 2].z], [K[i].x, K[i].y, K[i].z], [.6, .88, 1], .4 * u, .4 * u); } i++; } const q = K[Math.min(K.length - 1, i)]; marca([q.x, q.y, q.z], [.7, .92, 1], 1); }
     corpo.pose(v.x, v.z, v.rumo, v.fase, Math.min(1, v.amp), v.pres, tv); const a = aj.amb / 100, entra = lim((frente - 1.02) / .5, 0, 1);

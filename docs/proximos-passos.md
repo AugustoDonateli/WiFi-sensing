@@ -48,8 +48,9 @@ São duas ideias diferentes de "2D". Vale escolher com o orientador por qual com
 - **Prioridade (escolha dele): a pessoa andando no lugar certo**, e não os braços exatos. Braços medidos atrás da parede ficam para uma fase 2, incerta com ESP32.
 - **Como seria:** câmera vendo, esqueleto da câmera; atrás da parede, o Wi-Fi assume e o boneco muda de cor. Atrás da parede, só a posição seria medida; o movimento das pernas seria animação, e isso precisa ser dito a quem assiste.
 - **Ele não gostou** do corpo desenhado com as linhas do Wi-Fi (tela `ferramentas/esqueleto/`). Não pedir para testar. O que dela pode servir: ler câmera e placa no mesmo relógio.
-- **Limites a lembrar:** uma pessoa por vez; quem fica parado some; mudar móveis pede ensinar de novo; precisa de 6 placas (5 no mínimo; a conta e o modelo estão no plano). Não comprar nada ainda.
-- **Etapa 1 pronta para ele ver:** `demo/escuro/`. Falta ele escanear o quarto com o Stray Scanner, abrir na página e dizer o que mudar.
+- **Limites a lembrar:** uma pessoa por vez; quem fica parado some; mudar móveis pede ensinar de novo; serão 5 placas (escolha dele em 23/12; a conta e o modelo estão no plano). Não comprar as 3 que faltam antes de a prova passar com as 2 atuais.
+- **Etapa 1 pronta para ele ver:** `demo/escuro/`. Ele aprovou o visual. Falta escanear o quarto com o Stray Scanner e abrir na página.
+- **Etapa 2, metade feita (23/12):** o firmware em grupo e a tela `demo/escuro/fios.html` estão prontos e testados só com placas de mentira. **O próximo passo é dele:** gravar nas 2 placas e fazer a prova de 10 minutos ([`tutorial-grupo.md`](tutorial-grupo.md)).
 
 **Como a ideia se formou (conversa de 22/12):**
 

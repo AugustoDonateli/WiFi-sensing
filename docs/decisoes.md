@@ -373,3 +373,13 @@ Registro do que o grupo já decidiu, com a data. Quando uma decisão mudar, a an
 - **O aviso de simulação fica sempre na tela.** Com um scan carregado, ele muda para "O lugar é o seu scan. A pessoa ainda é inventada."
 - **O scan não sai do aparelho:** é lido e guardado no navegador, com botão para apagar.
 - **Não verificado:** scan de iPhone de verdade, Safari e velocidade num celular real.
+
+## 23/12/2026: 5 placas e o programa em grupo (etapa 2)
+
+- **5 placas** (escolha do Augusto): faltam 3. O programa aceita de 2 a 8.
+- **Um arquivo só para todas as placas.** Antes, trocar o A pelo B era um erro possível. Agora elas combinam os números sozinhas e cada uma guarda o seu, porque a posição aprendida vai depender de a placa 3 ser sempre a 3.
+- **A placa do cabo marca o compasso.** Uma rodada tem 50 ms e cada placa fala na sua vez. Dentro do pacote vai o que ela mediu das outras; por isso só uma precisa de cabo.
+- **As duas pontas medem cada fio.** Se uma medida se perde, a outra vale. Na simulação, com 1 em cada 5 pacotes perdido, o pior fio ainda chegou 15,9 vezes por segundo; com 3 em cada 10, 13,7, abaixo da meta de 15.
+- **As regras ficam separadas do rádio** (`firmware/comum/ws_grupo.c`), para testar no computador o mesmo código que vai para a placa. Isso achou dois defeitos antes de gravar: medidas com o número da rodada errado quando o ar está ocupado, e fios pela metade com 6 placas ou mais.
+- **Dúvida que só a placa responde:** o guia da Espressif sugere o modo que escuta tudo para receber CSI sem estar numa rede. O programa começa sem ele e liga sozinho se não chegar nenhuma medida.
+- **Não verificado:** nada disso rodou numa placa de verdade.

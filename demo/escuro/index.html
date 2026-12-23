@@ -47,12 +47,13 @@
   <label for="ponto">Tamanho dos pontos <output id="pontoV"></output></label>
   <input id="ponto" type="range" min="50" max="200" value="100">
   <label for="erro">Erro do Wi-Fi <output id="erroV"></output></label>
-  <input id="erro" type="range" min="0" max="150" step="5" value="45">
-  <p>Com 6 placas, a simulação errou 0,45 m. Nada disso foi medido ainda.</p>
+  <input id="erro" type="range" min="0" max="150" step="5" value="55">
+  <p>Com 5 placas, a simulação errou 0,55 m. Nada disso foi medido ainda.</p>
   <label class="chave"><input id="real" type="checkbox"> Mostrar onde a pessoa está de verdade</label>
   <label class="chave"><input id="rastro" type="checkbox" checked> Rastro no chão</label>
-  <label class="chave"><input id="placas" type="checkbox"> Mostrar as 6 placas e os 15 fios</label>
+  <label class="chave"><input id="placas" type="checkbox"> Mostrar as 5 placas e os 10 fios</label>
   <div class="linha"><button id="denovo">Escanear de novo</button><button id="deitar" hidden>O lugar está deitado</button><button id="exemplo" hidden>Voltar à casa de exemplo</button><button id="esquecer" hidden>Apagar meu scan daqui</button></div>
+  <p><a href="fios.html">Ver as placas de verdade</a></p>
 </section>
 
 <section id="scan" hidden role="dialog" aria-modal="true" aria-labelledby="scanT">

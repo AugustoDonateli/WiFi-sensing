@@ -13,7 +13,7 @@ Abra o `index.html` com dois cliques. Funciona sem internet, no computador e no 
 - **Congelar** (ou barra de espaço): a pessoa para e some.
 - **Laser:** arrastar acende os pontos por um tempo.
 - **Voltar no tempo:** arrastar a faixa de baixo.
-- **Ajustes:** luz do lugar parado (de tudo preto a bem claro), tamanho dos pontos, erro do Wi-Fi, rastro e as 6 placas com os 15 fios.
+- **Ajustes:** luz do lugar parado (de tudo preto a bem claro), tamanho dos pontos, erro do Wi-Fi, rastro e as 5 placas com os 10 fios.
 - **Abrir meu scan:** `.zip` ou pasta do Stray Scanner, ou um `.ply`. O arquivo é lido no próprio aparelho e não é enviado. O passo a passo para gravar está ali mesmo.
 
 ## Arquivos
@@ -34,3 +34,11 @@ Abra o `index.html` com dois cliques. Funciona sem internet, no computador e no 
 - **Não testado:** um scan de iPhone de verdade, o Safari e a velocidade num celular real.
 
 O scan do quarto de alguém mostra a casa da pessoa: **não colocar no GitHub**.
+
+## A tela das placas (`fios.html`)
+
+Lê a placa que está no cabo (firmware em grupo, [`firmware/grupo`](../../firmware/README.md#placas-em-grupo-versão-3)) e mostra se cada fio está chegando, com a prova de 10 minutos da etapa 2. Só lê a placa no **Chrome ou no Edge, num computador**. O botão "Ver um exemplo" funciona em qualquer lugar e é simulação.
+
+- `fios.js`: lê as linhas da USB, conta cada fio e faz a prova. Não depende da página, e os testes usam o mesmo arquivo.
+- `fios_tela.js` e `fios.css`: a tela.
+- **O fio tremer não é a posição da pessoa.** É só quanto o sinal daquele fio variou no último segundo, comparado com o momento mais calmo dele.

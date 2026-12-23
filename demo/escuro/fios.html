@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>As placas · No escuro</title>
+<link rel="stylesheet" href="../fontes.css">
+<link rel="stylesheet" href="fios.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>As placas</h1>
+    <p id="selo" role="status"></p>
+  </header>
+  <div id="palco"><canvas id="cordas" role="img" aria-label="As placas em círculo, com um fio entre cada duas"></canvas></div>
+  <div id="lado">
+    <p id="frase" role="status">Ligue uma placa no notebook com o cabo e aperte o botão.</p>
+    <p id="aviso" role="status"></p>
+    <div class="linha">
+      <button id="ligar" class="forte">Ligar a placa</button>
+      <button id="exemplo">Ver um exemplo</button>
+      <button id="provar" class="forte" hidden>Começar a prova</button>
+      <button id="canal" hidden>Procurar canal livre</button>
+      <button id="gravar" hidden aria-pressed="false">Gravar</button>
+      <button id="desligar" hidden>Desligar</button>
+    </div>
+    <section id="prova" hidden>
+      <h2>Prova de 10 minutos</h2>
+      <p id="provaT"></p>
+      <progress id="provaP" max="1" value="0"></progress>
+      <div class="linha"><button id="copiar" hidden>Copiar o resultado</button><button id="parar">Parar</button></div>
+    </section>
+    <section id="canais" hidden>
+      <h2>Canais do Wi-Fi</h2>
+      <p id="canaisT"></p>
+      <div id="barras" aria-hidden="true"></div>
+      <div class="linha"><button id="mudar" class="forte" hidden></button><button id="fechaCanais">Fechar</button></div>
+    </section>
+    <section id="grupo" hidden>
+      <h2>Placas</h2>
+      <ul id="placas"></ul>
+      <h2>Fios</h2>
+      <p>Cada fio é o caminho entre duas placas. O ideal é 20 por segundo; com 15 já serve.</p>
+      <ul id="fios"></ul>
+    </section>
+  </div>
+</main>
+<script src="fios.js"></script>
+<script src="fios_tela.js"></script>
+</body>
+</html>

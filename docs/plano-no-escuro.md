@@ -6,7 +6,7 @@ Escrito em 22/12/2026, depois que o Augusto escolheu a ideia. "No escuro" é um 
 
 Um lugar escaneado com o iPhone vira uma nuvem de pontinhos que gira na tela. Uma pessoa anda por ele, inclusive atrás da parede, e o Wi-Fi mostra ao vivo onde ela está: os pontos em volta dela acendem. Quem congela, some. Isso vira um esconde-esconde: um se esconde, o outro procura olhando a tela.
 
-**Pronto quer dizer:** montar em qualquer lugar em cerca de 15 minutos, com 6 placas (5 no mínimo), e alguém que nunca viu o projeto conseguir jogar.
+**Pronto quer dizer:** montar em qualquer lugar em cerca de 15 minutos, com 5 placas, e alguém que nunca viu o projeto conseguir jogar.
 
 ## A descoberta que mudou o plano
 
@@ -32,10 +32,11 @@ Cada etapa tem uma prova. Só passa para a próxima se passar na prova.
 - **Prova:** o Augusto olha e diz "é isso".
 - **Situação em 22/12/2026:** a tela está pronta em `demo/escuro/`, com casa e pessoa inventadas, e já abre o scan do Stray Scanner. Só foi testada com uma gravação fabricada. O Augusto viu e aprovou o visual. **Falta:** o scan do quarto dele. O passo a passo está na própria página, em "Abrir meu scan" (gravar em 5 fps).
 
-### 2. As placas conversando em grupo (R$ 0 e depois mais 3 ou 4 placas)
+### 2. As placas conversando em grupo (R$ 0 e depois mais 3 placas)
 - **Claude:** firmware novo em que toda placa fala e escuta, em rodízio, com qualquer número de 3 a 8 placas. Com 5 são 10 fios; com 6, 15. Cada placa manda junto o que ouviu das outras, então só uma precisa de cabo no notebook. Pela conta, isso ocupa uns 4% do ar.
 - **Augusto:** gravar nas 2 placas que já tem. **Só comprar as outras depois que essas 2 funcionarem.**
 - **Prova:** todos os fios chegando pelo menos 15 vezes por segundo, durante 10 minutos.
+- **Situação em 23/12/2026:** o programa está pronto e compilado (`firmware/binarios/wavesense-grupo-esp32.bin`), com a tela que faz a prova (`demo/escuro/fios.html`). O rodízio passou nos testes com placas de mentira. **Ainda não rodou em nenhuma placa de verdade.** Falta o Augusto gravar nas 2 que já tem: [`tutorial-grupo.md`](tutorial-grupo.md).
 
 ### 3. Um cômodo só, com a pessoa à vista
 - **Augusto e Daniel:** montar as placas, escanear andando e depois gravar outra caminhada, para a prova.
@@ -68,13 +69,13 @@ Cada etapa tem uma prova. Só passa para a próxima se passar na prova.
 
 ### Quantas placas e qual modelo
 
-**Quantas: 6 é o ideal, 5 é o mínimo.** Simulação com dois cômodos e parede no meio (48 testes por linha, `ferramentas/simulacao-posicao/quantas.py`; **nada medido**):
+**Quantas: 5, escolha do Augusto em 23/12/2026.** Na simulação, 6 errou um pouco menos e aguentou melhor perder uma placa. O programa aceita de 2 a 8, então dá para acrescentar a sexta depois sem mudar nada. Simulação com dois cômodos e parede no meio (48 testes por linha, `ferramentas/simulacao-posicao/quantas.py`; **nada medido**):
 
 | Placas | Erro típico | Acertou o cômodo | Se uma placa morrer |
 |---|---|---|---|
 | 4 | 0,67 m | 89% | 1,00 m |
-| 5 | 0,55 m | 94% | 0,67 m |
-| **6** | **0,45 m** | **95%** | **0,52 m** |
+| **5** | **0,55 m** | **94%** | **0,67 m** |
+| 6 | 0,45 m | 95% | 0,52 m |
 | 7 | 0,42 m | 95% | 0,46 m |
 | 8 | 0,40 m | 96% | 0,41 m |
 
@@ -82,8 +83,8 @@ De 7 em diante quase não melhora. Em 5 GHz, a simulação não ficou melhor: co
 
 **Qual modelo, nesta ordem:**
 
-1. **As placas de 5 GHz do campus, se forem ESP32-C5 e houver 5 ou 6.** A Espressif põe o C5 em primeiro lugar para CSI ([lista](https://docs.espressif.com/projects/esp-techpedia/en/latest/esp-friends/solution-introduction/esp-csi/esp-csi-solution.html), sem dizer como mediu), e sairia de graça. Falta uma foto delas para saber o modelo.
-2. **Senão, ESP32 comum, igual às 2 que já temos.** Está em último na lista da Espressif, mas é o único que nós já testamos: nas gravações de 15/10, percebeu movimento atrás da parede. Comprar 3 (fica com 5) e a sexta depois.
+1. **As placas de 5 GHz do campus, se forem ESP32-C5 e houver 5.** A Espressif põe o C5 em primeiro lugar para CSI ([lista](https://docs.espressif.com/projects/esp-techpedia/en/latest/esp-friends/solution-introduction/esp-csi/esp-csi-solution.html), sem dizer como mediu), e sairia de graça. Falta uma foto delas para saber o modelo.
+2. **Senão, ESP32 comum, igual às 2 que já temos.** Está em último na lista da Espressif, mas é o único que nós já testamos: nas gravações de 15/10, percebeu movimento atrás da parede. Comprar 3 (fica com 5).
 3. **Se a etapa 4 não passar:** ESP32-C6, ou WROOM-32U com antena de fora. A Espressif diz que a antena externa é melhor que a desenhada na placa ([guia](https://documentation.espressif.com/esp-csi/master/README.md)).
 
 Usar todas iguais: cada modelo entrega o CSI de um jeito.
@@ -101,7 +102,7 @@ Preços vistos em 22/12/2026, que mudam todo dia. Já temos 2 placas.
 
 - **Comum:** R$ 39,90 a R$ 53,70 cada, com frete grátis, no Mercado Livre; R$ 49,90 + frete na [Marino Store](https://www.marinostore.com/wireless-iot/esp-wroom-32). O kit de 3 que tínhamos achado estava indisponível.
 - **C6 Super Mini:** R$ 63,93. **C5 oficial:** R$ 340,77. Os dois na [Usina Info](https://www.usinainfo.com.br/esp32/esp32-c5-devkitc-1-n8r4-com-wifi-dual-band-5-ghz-bluetooh-zigbee-e-thread-com-usb-c-9244.html). No AliExpress o C5 aparece bem mais barato, mas com imposto e semanas de espera.
-- **Ordem:** comprar 3 primeiro, e só depois que o firmware novo funcionar nas 2 atuais. A sexta fica para quando a etapa 3 passar.
+- **Ordem:** comprar as 3 só depois que o firmware novo passar na prova com as 2 atuais. Uma sexta só se as etapas 3 ou 4 pedirem.
 
 Carregadores e cabos: usar os de celular. Power bank só na etapa 6, testando antes, porque alguns desligam sozinhos com aparelho que gasta pouco.
 
